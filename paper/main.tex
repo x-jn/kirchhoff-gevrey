@@ -1,0 +1,116 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,amsthm}
+\usepackage{microtype,booktabs,array}
+\usepackage[hmargin=26mm,top=26mm,bottom=23mm,headheight=14pt,headsep=12pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{link}{HTML}{135B60}
+\definecolor{muted}{HTML}{475663}
+\usepackage[unicode,bookmarksnumbered,colorlinks,
+  linkcolor=link,citecolor=link,urlcolor=link,
+  pdftitle={Gevrey data and finite-time blow-up for the unforced classical Kirchhoff string},
+  pdfauthor={Jianuo Xu},
+  pdfsubject={Unforced blow-up just below quasi-analytic regularity},
+  pdfcreator={},pdfproducer={}]{hyperref}
+
+\ifdefined\pdfinfoomitdate
+  \pdfinfoomitdate=1
+  \pdftrailerid{}
+  \pdfsuppressptexinfo=15
+  \pdfgentounicode=1
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{intersectiontext}{22C2}
+  \pdfglyphtounicode{intersectiondisplay}{22C2}
+  \newcommand{\mapdelimiters}[1]{%
+    \pdfglyphtounicode{parenleft#1}{0028}%
+    \pdfglyphtounicode{parenright#1}{0029}%
+    \pdfglyphtounicode{bracketleft#1}{005B}%
+    \pdfglyphtounicode{bracketright#1}{005D}%
+    \pdfglyphtounicode{braceleft#1}{007B}%
+    \pdfglyphtounicode{braceright#1}{007D}%
+    \pdfglyphtounicode{radical#1}{221A}%
+  }
+  \mapdelimiters{big}\mapdelimiters{Big}
+  \mapdelimiters{bigg}\mapdelimiters{Bigg}
+\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{muted}Gevrey data for the classical Kirchhoff string}
+\fancyhead[R]{\small\color{muted}Jianuo Xu}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\rot}{\mathcal R}
+\newcommand{\op}{\operatorname}
+\newcommand{\mt}{\mathsf T}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widetilde}
+\newcommand{\ph}{\varphi}
+\newcommand{\sm}{\mathfrak s}
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+\newcommand{\osc}{\mathcal A}
+\newcommand{\mbar}{\overline c}
+\newcommand{\NC}{\mathcal C}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink} Gevrey data and finite-time blow-up\\[3pt]
+for the unforced classical Kirchhoff string\par}
+\vspace{11pt}
+{\large Jianuo Xu\par}
+\vspace{4pt}
+{\small\color{muted} December 2026}
+\end{center}
+\begin{abstract}
+For the classical Kirchhoff string on $(0,\pi)$, with homogeneous
+Dirichlet conditions and zero force, we construct a finite-time
+singularity from one pair of real data belonging to every Gevrey
+class of order $s>1$ at every positive radius. More precisely, for
+each $p>1$ we construct data of positive, finite spectral radius
+for $n/\log^p(\ee+n)$. The data may depend on $p$. The maximal
+smooth solution conserves energy and has a smooth weak trace with
+strictly smaller energy. For every $\sigma>0$ the logarithm of the
+squared energy norm with $2\sigma$ extra derivatives grows as
+$(T-t)^{-1/(p-1)}$ up to constant factors. We use Xu's transverse
+connections. A variation estimate on long returns permits averaging
+of the slow modes and summation of the actual elliptic phases.
+Comparing finite problems with a common past gives one choice of
+return counts for all truncations. A separate modal estimate gives
+necessary growth rates and excludes the endpoint $p=1$.
+\end{abstract}
+\input{gevrey/intro}
+\input{gevrey/geometry}
+\input{gevrey/local}
+\input{gevrey/matching}
+\input{gevrey/stationary}
+\input{gevrey/transport}
+\input{gevrey/causal}
+\input{gevrey/limit}
+\input{gevrey/necessary}
+\input{gevrey/formal}
+\input{gevrey/references}
+\end{document}

@@ -1,0 +1,213 @@
+\section{Necessary growth for Gevrey data}
+\label{sec:gevrey-necessary}
+
+All solutions in this section are smooth solutions of
+\eqref{eq:string}. We use physical time and the classical coefficient. Write
+$q_n=\langle u,e_n\rangle$, $p_n=q_n'$, $\mathcal E_n=p_n^2+n^2q_n^2$,
+$S=\|u_x\|_2^2$, $c=1+S$, and
+\[
+ E=\sum_{n\ge1}\mathcal E_n+\tfrac12 S^2,\quad
+ M^2=\|Au\|_2^2+\|A^{1/2}u_t\|_2^2,\quad
+ F(t)=\int_0^t M(\tau)^2\,d\tau,\quad I(h)=F(T-h).
+\]
+For a smooth solution, $E$ is constant, $1\le c\le C_*:=\sqrt{1+2E}$
+and $M^2=\sum_n n^2\mathcal E_n$. All differentiations below take
+place on compact subintervals of $[0,T)$.
+
+The exponent below is consistent with the division into two
+time regions for linear equations with a prescribed speed
+\cite[Theorem~2.3 and Remark~2.9]{GGloss}. In that setting a
+derivative bound of order $h^{-P}$, $P>1$, leads to the frequency
+scale $n^{1-1/P}$ by balancing $nh$ and $h^{1-P}$. For Kirchhoff's
+equation a first-order weighted energy inequality and a frequency
+split appear in \cite[Proposition~3.3 and the proof of Theorem~2.1]{GGqa}
+and \cite[(2.11)]{GGalmost}. We use a second-order estimate in
+order to retain the integral of $M^2$ and explicit constants.
+
+\begin{theorem}\label{thm:gevrey-necessary}
+Suppose $0<T<\infty$, $M$ is unbounded on $[0,T)$, and for some
+$s>1$ and $r>0$,
+\[
+ \sum_{n\ge1}\exp(2r n^\alpha)\mathcal E_n(0)<\infty,
+ \qquad \alpha=1/s.
+\]
+Put $P=(1-\alpha)^{-1}$ and $k=2P-1$. Then
+\begin{equation}\label{eq:necessary-I}
+ \liminf_{h\downarrow0} h^k I(h)\ \ge B:=\left(\frac{k}{E}\right)^k(4r)^{k+1},
+ \qquad
+ \limsup_{h\downarrow0}h^P M(T-h)\ \ge\ \sqrt{kB}.
+\end{equation}
+In particular, a single such singular solution with data in every
+Gevrey class $s>1$ must satisfy
+$\limsup_{h\downarrow0}h^m M(T-h)=\infty$ for every $m>0$.
+\end{theorem}
+
+\begin{proof}
+We have $E>0$ by unboundedness. Put
+$K=\|A^{1/2}u_t\|_2^2$ and $V=\|Au\|_2^2$.
+The equation gives
+\[
+ (c')^2\le 4(c-1)K,\qquad c''=2K-2cV .
+\]
+Fix a nonzero mode, suppress its index in $q,p$, and set
+\[
+ D=c^{-1/2}p^2+c^{1/2}n^2q^2,\qquad
+ b=\frac{c'}{2c^{3/2}},\qquad
+ L=\log D,\qquad x=\frac{qp}{D},\qquad
+ \theta=\frac{p^2-cn^2q^2}{p^2+cn^2q^2}.
+\]
+The cancellation here is related to the modified energies of
+Tarama \cite[\S3]{Tarama} and Ghisi and Gobbino
+\cite[\S3.1, equations (3.3)--(3.7)]{GGenergy}.
+In our notation the latter energy is $D+bqp$, whose derivative
+is $b'qp$. We integrate the logarithmic derivative of $D$ itself.
+This keeps the energy positive without a frequency restriction
+involving $b$. Uniqueness for the linear modal equation gives $D>0$.
+Since $D'=-b(qp)'$, we have
+\[
+ L'=-\frac{c'}{2c}\theta=-b(x'+xL'),\qquad
+ |x|\le \frac1{2n},\qquad |\theta|\le1 .
+\]
+Integration by parts gives the identity
+\[
+ L(t)-L(0)=-[bx]_0^t+\int_0^t(b'-bL')x\,d\tau .
+\]
+In fact
+\[
+ b'-bL'=c^{-3/2}
+ \left(K-cV-\frac{(3-\theta)(c')^2}{4c}\right).
+\]
+The term subtracted from $K-cV$ lies in $[0,cK]$, since
+$4(c-1)\le c^2$. This bound also holds with $\theta$ replaced by zero,
+which gives the formula for $b'$ alone. Consequently
+\[
+ |b'-bL'|,\ |b'|\le c^{-1/2}(K+V)\le M^2.
+\]
+Using $c^{-1/2}\mathcal E_n\le D\le c^{1/2}\mathcal E_n$ we obtain
+\begin{equation}\label{eq:gevrey-mode}
+ \mathcal E_n(t)\le C_*\mathcal E_n(0)
+ \exp\!\left(\frac{|b(0)|+|b(t)|+F(t)}{2n}\right)
+ \le C_*\mathcal E_n(0)
+ \exp\!\left(\frac{|b(0)|+F(t)}{n}\right).
+\end{equation}
+This includes identically zero modes. In particular, using
+$|\mathcal E_n'|\le(C_*-1)n\mathcal E_n$ after time $T-h$ yields
+for every $0<h<T$ and $0\le t<T$
+\begin{equation}\label{eq:gevrey-two-time}
+ \mathcal E_n(t)\le C_*\mathcal E_n(0)
+ \exp\!\left(\frac{|b(0)|+I(h)}{n}+(C_*-1)nh\right).
+\end{equation}
+
+To keep the sharper constant in \eqref{eq:gevrey-mode}, we first
+bootstrap the endpoint term. Put $\nu=1/(1+\alpha)$.
+Whenever the exponent in a bound of the form
+$\mathcal E_n(t)\le C_*\mathcal E_n(0)\exp(Q(t)/n)$ has
+$Q(t)\ge0$, splitting at $N=(Q(t)/d)^\nu$ for any $0<d<2r$ gives
+\begin{equation}\label{eq:gevrey-split}
+ M(t)^2\le E N^2+C_d,\qquad
+ C_d=C_*\sum_{n\ge1} n^2\exp(d n^\alpha)\mathcal E_n(0)<\infty .
+\end{equation}
+Indeed, $n\ge N$ implies $Q(t)/n\le d n^\alpha$, and
+$\sup_{n\ge1} n^2\exp(-(2r-d)n^\alpha)<\infty$.
+With $Q=|b(0)|+F$, this proves $F(t)\to\infty$ as $t\uparrow T$
+and $M(t)=O(F(t)^\nu)$. Now $|b(t)|\le M(t)$ and $\nu<1$, so
+$Q=(|b(0)|+|b(t)|+F(t))/2=(1/2+o(1))F(t)$ in the first bound
+of \eqref{eq:gevrey-mode}. Repeating \eqref{eq:gevrey-split} and
+letting $d\uparrow2r$ yields
+\[
+ \limsup_{t\uparrow T}\frac{F'(t)}{F(t)^{1+1/k}}
+ \le \frac{E}{(4r)^{1+1/k}},
+ \qquad 2\nu=1+1/k.
+\]
+Integrate $-(F^{-1/k})'=F'/(kF^{1+1/k})$ from $T-h$ to $T$
+to obtain the first assertion of \eqref{eq:necessary-I}.
+If $\limsup h^P M(T-h)=L_*<\infty$, integration of
+$M(T-h)^2\le(L_*+\varepsilon)^2 h^{-2P}$ for small $h$ gives
+$\limsup h^k I(h)\le(L_*+\varepsilon)^2/k$.
+This proves the second assertion. For the last assertion choose
+$s>1$ sufficiently close to one that $P>m$.
+\end{proof}
+
+\paragraph{Consequences for earlier clocks.}
+The clock of \cite[Theorem~1 and the following estimate]{Xu} gives
+$M(T-h)\asymp h^{-1}\log^2(1/h)$ at $\sigma=1/2$.
+Theorem~\ref{thm:gevrey-necessary} excludes every finite Gevrey
+order $s>1$ for data producing that rate. This uses the proved
+growth of the solution itself. A one-sided estimate on its Fourier
+tail alone would not give the exclusion. The near-analytic clock
+in \eqref{eq:lograte} passes this test for every $s>1$.
+
+\begin{corollary}\label{cor:lognecessary}
+Consider a smooth solution on $[0,T)$ with $0<T<\infty$.
+Suppose the initial series is finite with weight $\exp(2r\phi_p(n))$,
+where $r>0$. If $M$ is unbounded, then $p>1$, $I(h)\to\infty$ as
+$h\downarrow0$, and
+\[
+ \liminf_{h\downarrow0} h\,(\log I(h))^{p-1}
+     \ge \frac{2^{p+2}r}{E(p-1)},\qquad
+ \limsup_{h\downarrow0} h^{1/(p-1)}\log M(T-h)
+     \ge \left(\frac{8r}{E(p-1)}\right)^{1/(p-1)}.
+\]
+\end{corollary}
+
+\begin{proof}
+When $p<1$, the hypothesis implies the weight condition at $p=1$.
+It suffices to work with $p\ge1$. The initial series is then finite
+also with weight $\exp(2\sqrt n)$ because $\sqrt n=o(\phi_p(n))$.
+The first split in the preceding proof applied at $s=2$ proves
+$F\to\infty$ and $M=o(F)$. Thus for the sharper bound
+\eqref{eq:gevrey-mode} we have $Q/F\to1/2$.
+
+Fix $c>E/(2^{p+2}r)$ and choose $u$ and $d$ with
+\[
+ \frac{1}{2^{p+2}r}<u<\frac{c}{E},\qquad
+ 0<d<2r,\qquad du>2^{-p-1}.
+\]
+Set $N^2=uF(\log F)^p$ near $T$. Then
+$\log(\ee+N)/\log F\to1/2$ and $dN\phi_p(N)/F\to 2^p du>1/2$.
+The function $y\phi_p(y)$ is nondecreasing for
+$2\log(\ee+y)\ge p$ by differentiation. Thus $n\ge N$ implies
+$Q/n\le d\phi_p(n)$ for all sufficiently late times. As in
+\eqref{eq:gevrey-split},
+\[
+ F'\le EN^2+C_*\sum_n n^2\exp(d\phi_p(n))\mathcal E_n(0)
+       \le cF(\log F)^p
+\]
+eventually. The series is finite since $\log n=o(\phi_p(n))$.
+For $p=1$ this gives $(\log\log F)'\le c$, contradicting
+$F\to\infty$ in finite time. For $p>1$ integrate
+$-((\log F)^{1-p})'\le(p-1)c$ to $T$ and take $c$ down to its
+lower threshold. This gives the first limit inequality.
+
+Take $a<T$ arbitrarily close to $T$ with $0<a$ and $T-a<1/2$.
+For $t$ sufficiently close to $T$ we have $F(t)>\max(1,2F(a))$.
+By the mean value theorem some $v\in(a,t)$ satisfies
+$M(v)^2=(F(t)-F(a))/(t-a)>F(t)$. Hence
+\[
+ (T-v)^{1/(p-1)}\log M(v)
+ \ge \tfrac12\big((T-t)(\log F(t))^{p-1}\big)^{1/(p-1)} .
+\]
+Letting $a$ approach $T$ and using the first inequality proves
+the second.
+\end{proof}
+
+Taking $\sigma=1/2$ gives $Z_{1/2}=M^2$. The wave of
+Theorem~\ref{thm:main} therefore attains the logarithmic order
+of growth in Corollary~\ref{cor:lognecessary} for each $p>1$.
+The constants of the construction need not be optimal.
+
+\begin{corollary}\label{cor:dichotomy}
+Among the spectral weights $\phi_p$ with $p\in\R$, finite-time
+smooth breakdown as in Theorem~\ref{thm:main}, meaning conservation
+of energy, absence of a strong trace and divergence of all
+$Z_\sigma$ for $\sigma>0$, is possible at some positive initial
+radius if and only if $p>1$. For weights $n^{1/s}$ with $s>0$ it
+is possible if and only if $s>1$.
+\end{corollary}
+
+\begin{proof}
+The positive directions follow from Theorem~\ref{thm:main} and
+\eqref{eq:gev}. For $p\le1$ use Corollary~\ref{cor:lognecessary}.
+For $0<s\le1$ the weight is at least $n=\phi_0(n)$, already
+excluded.
+\end{proof}

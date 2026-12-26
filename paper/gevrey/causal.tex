@@ -1,0 +1,311 @@
+\section{Selecting the counts by comparison of finite problems}
+\label{sec:causal}
+Only differences of the accumulated angles enter the selection.
+We compare arbitrary solutions of two finite problems. In particular
+the comparison allows several fixed points for the same counts.
+
+\begin{lemma}\label{lem:compare}
+Fix the frequency array, lifts, nominal branches, vectors $e$, floor,
+$J$ and $R$ as above. Let $i$ be the label of a test \eqref{eq:test}
+whose last intermediate elliptic mark is $m$. Take any two clipped
+solutions in which this test is retained, with counts agreeing
+strictly before $m$. Write $d=n_m^{(2)}-n_m^{(1)}$. Uniformly over
+the two cutoffs, all allowed later counts and the solutions,
+\begin{equation}\label{eq:phase}
+ \begin{aligned}
+ \Phi_{i,m}^{(2)}-\Phi_{i,m}^{(1)}
+   &=2d\theta_{i,m}^0+o(1),\\
+ \Phi_{i,h}^{(2)}-\Phi_{i,h}^{(1)}
+   &=o(1) &&\text{at every earlier elliptic mark $h$ in the gap}.
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first align the two prefixes, then estimate the differences on the common list.\par\smallskip
+Write $k=j(m)$ and $b=4(k+1)$. Both halves at $m$ belong to the
+test, so $0<m<4N$ for each cutoff $N$. Thus each table contains
+all edges $0,\ldots,b-1$. Use a common list of those edges with
+counts
+\[
+ \bar n_h=\min\{n_h^{(1)},n_h^{(2)}\}\quad(0\le h<b),
+ \qquad \bar n_b=\lfloor H_{k+1}/2\rfloor .
+\]
+On the last incoming half take only the first $\bar n_b$ returns
+from its cut in each table. This gives an artificial final node on
+the planar edge $b-1$. In both original tables this node and the
+next node lie in the central third of that half, even for $N=k+1$,
+since $H_{k+1}\le n_b\le H_{k+1}+M_K$.
+
+For $h<b$, consider either half present at $h$, writing $n=\bar n_h$
+and $q=n_h^{(u)}-n$ for table $u=1,2$. Index the common returns by
+$r=0,\ldots,n-1$ from the cut. The return with index $r$ goes from
+depth $r$ to $r+1$ on the incoming half and from $r+1$ to $r$ on
+the outgoing half. Pair it with the actual return of index
+\[
+ r\longmapsto
+ \begin{cases}
+ r,&r<\lfloor n/2\rfloor,\\
+ r+q,&r\ge\lfloor n/2\rfloor .
+ \end{cases}
+\]
+The omitted indices in this table are precisely
+$\lfloor n/2\rfloor,\ldots,\lfloor n/2\rfloor+q-1$.
+Match each flight to the flight of the same edge. Embed a common
+source node into each table as the source of the matched step.
+To reach the next matched source, follow the matched step by any
+intervening skipped returns. This places the skips at the end of
+the step in both orientations. Indeed, with $h_0=\lfloor n/2\rfloor$
+the last matched index before the skipped block is $h_0-1$ on
+the incoming half and $h_0+q$ on the outgoing half. On the latter
+the indices are traversed in decreasing order. Cuts and actual middles before $b$
+match exactly, including the two incident copies of each middle.
+A common step with shifted cut index has all source depths at least
+$n/3$. All skipped returns and both their endpoints are in the
+central third for large $J$, since $q\le M_K$ and $n\ge J^2$.
+
+Skips can occur only at $m\le h<b$, at most four marks, with at most
+$8M_K$ skipped returns per table. Their edge generation $j$ satisfies
+$k-1\le j\le k$, allowing the incoming half at a change of time unit.
+In particular $\delta_j\le a\delta_k$. The aligned list has all
+half lengths tending uniformly to infinity, as required for
+Lemma~\ref{lem:inverse}.
+
+\par\smallskip\noindent\textit{A common norm.}\enspace
+Use $\Delta$ for the first value minus the second at matched nodes
+or on matched steps. Read stored entries in their physical coordinates
+and take active and passive slots according to the incident edge.
+The active labels of all retained edges occur in both tables.
+Extend missing passive labels by zero up to the larger cutoff. Put
+\[
+ A=\max_s|\Delta z_{s,\rm act}|_{s,0},\qquad
+ B=\max_{s,i\ {\rm passive}}\ee^{-2\xi H_l}|\Delta z_{i,s}|,\qquad
+ \D=\max\{A,B\},
+\]
+where $l$ is the generation of $i$, and an empty maximum is zero.
+At every matched source,
+\[
+ \sum_{i\ {\rm passive}} R_l|\Delta z_{i,s}|
+ \le 2B\sum_{l\ge0}\ee^{-(r_*-2\xi)H_l}=o(1)B
+\]
+by \eqref{eq:tail}. Thus Lemma~\ref{lem:difference} bounds the
+coefficient and duration differences by $C\D$. For a passive label
+present on both sides, on a matched step in generation $j$ it gives
+\begin{equation}\label{eq:prefix-transfer}
+ \|\Delta T_{i,s}\|+\|\Delta(T_{i,s}^{-1})\|
+ \le C a^{l-j}\D .
+\end{equation}
+For the active outputs $Y_s$ of the matched steps themselves,
+\[
+ |\Delta Y_s-A_s\Delta z_{s,\rm act}|\le o(1)\D ,
+\]
+where $A_s$ is the nominal derivative on the common list. Indeed at
+equal depths we have the same reference step. In the shifted case
+the two inputs and the common reference approach the same marked
+point by \eqref{eq:trialbox} and \eqref{eq:profile}. The derivative
+at that point can replace $A_s$ with error $o(1)$ in operator norm.
+All these comparisons concern the arcs starting at the aligned
+sources, before taking any skips.
+
+Call a label old if $l+K+3\le k$, and recent otherwise. For the
+old labels the last possible outer mark of the future band is
+$4(l+K+1)\le4(k-2)<m$. Their active intervals and both bands,
+whenever present, lie entirely before the first change of count.
+Both cutoffs contain them in full, and even the chronological
+indices of their band steps coincide. Missing labels are recent.
+For any fixed $c>0$, \eqref{eq:tail} gives
+\begin{equation}\label{eq:recent}
+ \sum_{l+K+3>k}\ee^{-cH_l}=o(\delta_k).
+\end{equation}
+This also covers the small $k$ for which there are no old labels.
+
+\par\smallskip\noindent\textit{Old bands and external boundary data.}\enspace
+In an old band, \eqref{eq:prefix-transfer} bounds the difference of
+each transfer and its inverse by $C_K\D$. The nominal factors in
+\eqref{eq:matchW} agree, so the difference of the logarithms of the
+divisors and the difference of the normalized step matrices in either
+direction are $O_K(\D)$. The band contains at most $C_KH_l$ steps
+by \eqref{eq:clockest}. Telescope a normalized subproduct, using the
+uniform bounds from Section~\ref{sec:bands} on the two subproducts
+beside each changed factor. Its difference is $O_K(H_l\D)$.
+The same bound holds for the ratios $D_r/D$ of \eqref{eq:fill}
+by summing the logarithms on the complementary segment and using
+that the exponential is $1$-Lipschitz on $(-\infty,0]$. The fixed
+positive floor in \eqref{eq:clip} and the uniform bound on $Q$ give
+\begin{equation}\label{eq:linediff}
+ |\Delta h|+|\Delta\zeta|\le C_K H_l\D .
+\end{equation}
+For an empty band the line is fixed.
+
+At a switch take the perpendicular projection relative to the first
+solution's external line. For an old label the projected difference
+of the two endpoint pairs is bounded by
+$|\lambda_*^{(2)}|\,|\Delta h|$, since $Z_*^{(u)}=\lambda_*^{(u)}h^{(u)}$.
+By \eqref{eq:endpoint} and \eqref{eq:linediff} this costs at most
+$C_K\ee^{-\alpha H_l/A_*}H_l\D=o(1)\D$.
+For a recent label each endpoint itself has length
+$O(\ee^{-\alpha H_l/A_*})=o(\delta_k)$ by \eqref{eq:recent}.
+The latter bound works for two unrelated lines and for bands
+truncated in different places.
+
+\par\smallskip\noindent\textit{The active estimate.}\enspace
+The exact active recurrence identifies each matched output with
+the next actual entry. A skipped return changes the internal
+coordinate by $O_K(\delta_k)$ by \eqref{eq:central}. Its external
+coordinates, if present, have size $O(\ee^{-\alpha\bar n_h/3})$
+by the trial bound and the profile estimate. This is $o(\delta_k)$
+since $j(h)=k$. Summing over the skips at the end of a matched
+step gives recurrence data for the aligned list bounded by
+\[
+ |\Delta z_{s+1,\rm act}-A_s\Delta z_{s,\rm act}|
+ \le C_K\delta_k+o(1)\D .
+\]
+All internal join differences vanish. The initial perpendicular
+datum vanishes as well, since $m>0$ gives the same initial count,
+reference value and prescribed line.
+
+At the artificial end let $u$ denote the internal pair and $u^+$
+its value one actual return later in each table. Let $A_b^{\rm int}$
+be the internal derivative at the marked point of $b$. There are
+no external slots on this last edge. By \eqref{eq:central} each
+$|u^+-u|\le C_K\delta_k$. Lemma~\ref{lem:difference} on these
+additional returns uses only differences at their sources, already
+included in $\D$. It gives
+\[
+ |\Delta u^+-A_b^{\rm int}\Delta u|\le o(1)\D,\qquad
+ |(I-A_b^{\rm int})\Delta u|\le C_K\delta_k+o(1)\D .
+\]
+Hyperbolicity and the finite list of nominal types give a uniform
+inverse for $I-A_b^{\rm int}$. Thus even the full terminal difference
+has this last bound up to a constant. Applying Lemma~\ref{lem:inverse}
+in the unweighted norm, with the first solution's external lines,
+now gives
+\begin{equation}\label{eq:Adiff}
+ A\le C_K\delta_k+o(1)\D .
+\end{equation}
+
+\par\smallskip\noindent\textit{The passive estimate.}\enspace
+For recent labels $|\Delta z_{i,s}|\le 2R_l=o(\delta_k)$. At an old
+external endpoint $|\Delta\lambda_*|\le A$. The estimates for old
+bands and \eqref{eq:fill} consequently give
+\[
+ |\Delta z_{i,s}|\le C_K(1+H_l\ee^{-\alpha H_l/A_*})\D\le C_K\D
+\]
+throughout the band, including its outer node. At the switch
+endpoint itself use the active bound, which also covers empty bands.
+
+To reach any aligned node farther out, start at the common outer
+band node and travel outwards. The far steps are exact. In the
+past this uses inverses and there are no skips. In the future
+allow skips in either table, inserting an identity in the other
+list opposite each skipped return. Write $U_t,V_t$ for the two
+resulting step matrices in order of travel and $X_t,X'_t$ for the
+corresponding passive pairs. For any endpoint $r$ of this path,
+\[
+ X_r-X'_r=U_{r-1}\cdots U_0(X_0-X'_0)
+   +\sum_{t=0}^{r-1}U_{r-1}\cdots U_{t+1}(U_t-V_t)X'_t .
+\]
+After dropping identities each remaining product is a genuine
+subpath of the first solution, including all its own intervening
+skips. Lemma~\ref{lem:far} bounds it by $C_K\ee^{\xi H_l}$.
+The bound $|X'_t|\le R_l$ holds also at intermediate skipped nodes.
+For matched steps \eqref{eq:prefix-transfer} and \eqref{eq:clockest}
+give a total matrix difference at most
+\[
+ C\D\sum_{j\ge0}H_j a^{l-j}\le C J^2a^l\D .
+\]
+Every skipped return lies in the far future for this old label,
+with $j\ge k-1>l+K$. Integration over one bounded step gives
+$\|T-I\|\le C a^{l-j}\le C a^{1+l-k}$. There are at most $16M_K$
+such terms across the two tables. Combining the bounds, for every
+old passive pair on the prefix we have
+\[
+ |\Delta z_{i,s}|
+ \le C_K\ee^{\xi H_l}
+ \big[(1+J^2a^lR_l)\D+a^{l-k}R_l\big].
+\]
+Multiplication by $\ee^{-2\xi H_l}$ makes the coefficient of $\D$
+uniformly $o(1)$ by \eqref{eq:tail}. The other term divided by
+$\delta_k$ is bounded by
+$C_K\ee^J a^l\ee^{-(r_*+\xi)H_l}=o(1)$.
+Thus $B\le o(1)\D+o(\delta_k)$. Taking the maximum with
+\eqref{eq:Adiff} and absorbing the $o(1)\D$ term proves
+\begin{equation}\label{eq:prefix}
+ \D\le C_K\delta_k .
+\end{equation}
+
+\par\smallskip\noindent\textit{Accumulated angles.}\enspace
+For each intermediate elliptic mark $h\le m$ of the gap, the test
+label occurs on both incident edges in both tables, within its
+band. By \eqref{eq:prefix-transfer} and \eqref{eq:prefix} the
+matched transfers differ by $O_K(\delta_k)$. At $h<m$ the nominal
+return matrices in $W_{i,s}$ agree at each matched step. At $h=m$
+different cut indices can occur only at depths at least
+$\bar n_m/3$, where the two nominal matrices differ by
+$O_K(\ee^{-\mu\bar n_m/3})$ by convergence to $U_{i,m}$.
+Both orders of multiplication in \eqref{eq:matchW} have bounded
+factors and inverses. Hence each matched angle difference is
+$O_K(\delta_k+\ee^{-\mu\bar n_m/3})$ by smoothness on the fixed
+elliptic branch. There are at most $C H_k$ matched returns per
+mark. Their total error is $o(1)$ by \eqref{eq:clockest}.
+At $m$ each additional return contributes
+$\theta_{i,m}^0+O_K(\eps)$ by \eqref{eq:returncompare}.
+Both halves are counted in forward time, also on a future band,
+and use the same nominal angle even across a change of time unit.
+The number of additional returns on each half is $|d|\le M_K$.
+Taking the second sum minus the first proves
+\eqref{eq:phase}.
+\end{proof}
+
+\begin{proposition}\label{prop:finite}
+For all sufficiently large $J$ and every $R$ as above, there is one
+infinite sequence of counts in the prescribed windows such that
+for every $N\ge1$ clipped solutions exist and every such solution is
+an exact trajectory of \eqref{eq:modal}. The uniform estimates on
+arcs, durations and passive entries hold on all these trajectories.
+\end{proposition}
+
+\begin{proof}
+Fix the counts strictly before $m$. For each test ending at $m$
+in the untruncated list, exclude each integer in the window at $m$
+for which some allowed continuation and some cutoff retaining
+the test admit a clipped solution with
+\[
+ \frac{|w^\mt\rot(\Phi_{i,m})v|}{|w||v|}<\eta/2 .
+\]
+The same test can exclude at most one integer. Indeed suppose two
+different integers have such witnesses, with difference $d>0$.
+The two witnesses retain the same gap and use the same nominal
+matrices, regardless of the portions outside it. In particular $w$
+is fixed. By Lemma~\ref{lem:compare} and the Lipschitz dependence
+on earlier rotations, the two unit vectors $v/|v|$ differ by $o(1)$.
+Let $x$ be the oriented angle from $w$ to
+$\rot(\Phi_{i,m}^{(1)})v^{(1)}$. The first normalized absolute value
+is $|\cos x|$ and the second is
+$|\cos(x+2d\theta_{i,m}^0)|+o(1)$. Since $1\le d\le M_K$,
+\[
+ 2\eta\le|\sin(2d\theta_{i,m}^0)|
+ \le |\cos x|+|\cos(x+2d\theta_{i,m}^0)|\le\eta+o(1),
+\]
+a contradiction for large $J$. The threshold is independent of
+the prefix and the witnesses.
+
+All finite tests occur in the untruncated list by
+Section~\ref{sec:bands}. At most $M_K$ tests end at $m$, so among
+$M_K+1$ integers choose the least one left. Recursion gives a
+single infinite sequence. Each choice already protects every
+retained test ending there under all later choices. This argument
+requires no selection of a fixed point as a function of the counts.
+
+Existence for each cutoff follows from Section~\ref{sec:matching}
+and the removal of the radial caps in Section~\ref{sec:bands}.
+Now \eqref{eq:floor} makes the floor in \eqref{eq:clip} inactive
+on every band. Thus $Q\zeta=h$ and \eqref{eq:fill} agrees with
+$Z_*$ at the switch, giving exact passive propagation everywhere.
+All stored pairs agree across every join, including pairs that
+change roles. The omitted position is zero and the omitted velocity
+is the positive root determined by the same energy on both sides.
+Returning to physical time on each arc gives a single autonomous
+system with frequencies $\omega_i$ throughout. Uniqueness of its
+flow joins the arcs into the asserted trajectory.
+\end{proof}

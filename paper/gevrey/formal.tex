@@ -1,0 +1,138 @@
+\section{A second construction and Lean verification}
+\label{sec:formal}
+
+\subsection{The power clock at order three}
+
+There is a shorter route for a restricted range of orders. It
+provides a separate check using the terminal offsets of \cite{Xu}.
+For this paragraph only put
+\begin{equation}\label{eq:three}
+ \kappa=(\log a)/3,\qquad H_j=(J+j)^2+\lceil a^{j/3}\rceil,\qquad
+ \delta_j=e^{-\kappa(J+j)},\qquad R_l=e^{-\alpha H_l/4}.
+\end{equation}
+The estimates using the original offsets require $H_j\delta_j$
+small and the passive offset error bounded by a small multiple of
+$\delta_j^2$. For the first requirement the new exponential term
+costs at most $2e^{-\kappa J}$. For the second,
+\[
+ H_j a^{-j}\delta_j^{-2}
+ \le e^{2\kappa J}\big((J+j)^2e^{-\kappa j}+2\big).
+\]
+Its supremum grows at most like $C(1+J^2)e^{2\kappa J}$.
+In the offset estimate this quantity multiplies a moment of the
+passive radii of order $O(e^{-cJ^2})$ for $c>0$. More precisely,
+the low squared-sum error from a node of generation $j$ to the
+last node is bounded by
+\[
+ C\sum_{k\ge j} H_k a^{-k}\sum_l a^lR_l^2
+ \le C' H_j a^{-j}\sum_l a^lR_l^2 .
+\]
+The first inequality sums the slow increments times twice the
+radius over the remaining steps. The second follows by
+$H_{j+d}\le C(1+d)^2a^{d/3}H_j$. The omitted high terms cost
+$C\sum_{l\ge j}R_l^2=o(\delta_j^2)$. The same ratio bound gives
+a summably small far-future relative cost
+$C\sum_{d>K}(1+d)^2a^{-2d/3}$ as $K$ increases. The adjacent ratio
+is at most two for large $J$, since $a<18/5$ and $a^{1/3}<2$.
+All constants depending on $K$ are absorbed after its choice.
+
+Thus equality of the exponential rates in the two smallness
+requirements is allowed. For comparison, multiplying the bare
+requirements $H_j\delta_j\ll1$ twice and
+$H_j a^{-j}\ll\delta_j^2$ once would require $H_j^3a^{-j}\ll1$.
+The actual second requirement contains the small moment, which
+is essential at equality. No fixed positive moment permits this
+particular bound for $H_j\asymp a^{\gamma j}$ with $\gamma>1/3$.
+This restriction concerns that estimate alone.
+
+In this second construction the finite equations use baseline
+$\beta-B$ and doubled energy $E+G+\beta B-B^2/2$, with $B,G$ the
+squared terminal positions and velocities summed over $l<N$.
+They are uniformly small. On the common extraction let
+$b=\beta-B>0$ for the limiting offset. Then
+$u(t)=b^{-1/2}w(t/\sqrt b)$ multiplies the two terms of $E_n$
+by $b^{-1}$ and $b^{-2}$, respectively, so preserves every
+radius. The lifespan is multiplied by $\sqrt b$. The conserved
+doubled energy is $(E+G+\beta B-B^2/2)/b^2$ and the trace has
+energy $(G+\beta B-B^2/2)/b^2$. Since $\omega_i\le U a^l$
+for a fixed $U$, a radius $\alpha/(8U^{1/3})$ works for the
+weight $n^{1/3}$ by \eqref{eq:three}. The remaining time in
+generation $j$ is comparable, for fixed parameters, to $a^{-2j/3}$.
+Thus this second solution has $Z_\sigma(t)\asymp (T-t)^{-6\sigma}$.
+In particular its growth for $M$ realizes the power in
+Theorem~\ref{thm:gevrey-necessary} for $s=3$.
+
+\subsection{Statements checked in Lean}
+
+The Lean development uses zero-based indices and physical frequency
+$n+1$. The definition \texttt{GevreyData} requires \texttt{Summable}
+for the displayed nonnegative series. All spectral norms in the
+singularity statement have accompanying domain assertions. The
+standalone formulation \texttt{SineString.result} imports only
+Mathlib, specifies the derivatives and integrals on the string, and
+compares the lifespan with every smooth solution of the same data.
+The constants in the table are in the namespace \texttt{Kirchhoff}.
+
+The proof imports the certified connections and the analytic
+infrastructure of \cite{Xu} at the revision in the bibliography.
+The coefficient $\beta$ and energy $E$ in the main construction
+are fixed throughout. The Lean comparison of the actual one-step
+maps uses estimates for stopped short arcs. The mean-transfer
+proof can work with the first-order expansion used in
+\eqref{eq:average}. The integer selection compares all witnesses
+of failed tests. The limiting proofs keep the time intervals and
+terminal coordinates on a common extraction.
+
+A positive finite spectral radius is expressed by summability at
+a positive radius and failure at every sufficiently large radius.
+The weak trace uses the graph representation
+$(u,A^{1/2}u,u_t)$ in three copies of $L^2$. For pairs of real
+coordinates Lean also uses the maximum norm. Changing the norm
+or the normalization of a projection row only changes intermediate
+constants.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.40\linewidth}>{\raggedright\arraybackslash}p{.55\linewidth}@{}}
+\toprule
+Lean theorem & Mathematical conclusion\\
+\midrule
+\texttt{gevrey\_classical} &
+The explicit equation, one common pair of data, every $s>1$ and $r>0$,
+maximality, uniqueness, energy and full divergence.\\[3pt]
+\texttt{gevrey\_G2}, \texttt{gevrey\_G1} &
+One datum for all orders, and the resulting separate existence
+assertion.\\[3pt]
+\texttt{gevrey\_log\_family} &
+Theorem~\ref{thm:main} for every real $p>1$, with the trace,
+energy bounds and rate for the same trajectory.\\[3pt]
+\texttt{gevrey\_exact\_order} &
+Corollary~\ref{cor:threshold} on the initial pair, the smooth strip
+and the weak terminal profiles.\\[3pt]
+\texttt{Necessary.two\_time}, \texttt{Necessary.growth} &
+Estimate~\eqref{eq:gevrey-two-time} and both bounds
+in~\eqref{eq:necessary-I}.\\[3pt]
+\texttt{Necessary.log\_growth}, \texttt{Necessary.log\_bounded} &
+The two bounds in Corollary~\ref{cor:lognecessary} and the
+endpoint obstruction.\\[3pt]
+\texttt{log\_breakdown\_iff}, \texttt{gevrey\_breakdown\_iff} &
+The two equivalences in Corollary~\ref{cor:dichotomy}.\\[3pt]
+\texttt{gevrey\_strengthened}, \texttt{gevrey\_three\_and\_above} &
+The separate construction \eqref{eq:three} with a common radius
+for $s\ge3$, a smooth weak trace, a gap and the power rate.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The necessary estimates use eventual lower bounds for every smaller
+constant to express lower limits and frequent strict lower bounds
+to express upper limits. This permits infinite limits. The spatial
+Gevrey characterization \eqref{eq:limit-compatible} and the
+literature discussion are presented here as mathematical arguments.
+The standalone comparison also uses \texttt{gevrey\_string},
+\texttt{gevrey\_power\_clock} and \texttt{Necessary.two\_time\_sine}.
+These give the joint conclusions and the modal bound in physical
+variables, with the weak limit specified by all sine coordinates
+and the uniform energy bound. The statements in the table are
+proved without assuming an external
+PDE existence or regularity theorem.

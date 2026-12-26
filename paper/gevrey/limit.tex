@@ -1,0 +1,271 @@
+\section{The infinite solution and its spectral regularity}\label{sec:limit}
+
+\paragraph{A common time interval.}
+Fix the choices of Proposition~\ref{prop:finite}, including the
+infinite sequence of return counts. We use $s$ for physical time
+in the equation with constant term $\beta$. Put $\lambda_j=Ra^j$.
+For each truncation write $Y_i^{(N)}=(x_i^{(N)},v_i^{(N)})$ and
+extend the array by zero on missing labels. Suppressing the superscript,
+we have \eqref{eq:modal} in physical time,
+\begin{equation}\label{eq:limit-system}
+ \dot x_i=\omega_i v_i,\qquad \dot v_i=-\omega_i c x_i,\qquad
+ c=\beta+S,\qquad S=\sum_i x_i^2,\qquad
+ \sum_i v_i^2+\beta S+\tfrac12 S^2=E .
+\end{equation}
+Here $\beta=1/2000$ and $E=1001/2000$ are independent of $N$.
+In particular $\beta\le c\le C$ and $\sum_i|Y_i|^2\le C$.
+The same integer $\omega_i$ is used in every truncation containing $i$.
+
+Let $\Delta_j^{(N)}$ be the duration of generation $j<N$ and
+$T_N=\sum_{j<N}\Delta_j^{(N)}$. The four edges together have
+between $H_j$ and $C H_j$ steps, each with duration in
+$[d_{\min},d_{\max}]\subset(0,\infty)$ in the time unit
+$\lambda_j^{-1}$. By
+\eqref{eq:clock} and \eqref{eq:clockest},
+\[
+ \Delta_j^{(N)}\asymp \frac{H_j}{\lambda_j}
+ \asymp \frac{J^2 L^p}{R}(L+j)^{-p}.
+\]
+Choose a subsequence along which every fixed duration converges
+to $\Delta_j>0$. The summable upper bound gives
+$T_N\to T_0=\sum_{j\ge0}\Delta_j\in(0,\infty)$.
+With $s_j=\sum_{k<j}\Delta_k$, for every $s\in[s_j,s_{j+1}]$ we have
+\begin{equation}\label{eq:limit-clock}
+ \sum_{k>j}\Delta_k\le T_0-s\le\sum_{k\ge j}\Delta_k,\qquad
+ T_0-s\asymp \frac{J^2 L^p}{R}(L+j)^{1-p}.
+\end{equation}
+The comparison follows by integrating the decreasing power.
+
+\paragraph{Compact convergence and reconstruction.}
+Extend each finite trajectory constantly after $T_N$ to a common
+closed interval containing all the end times and $T_0$.
+Each fixed pair has Lipschitz constant at most $C\omega_i$ there
+by \eqref{eq:limit-system}. Arzelà--Ascoli and a further diagonal
+extraction give uniform convergence of each pair to $Y_i=(x_i,v_i)$.
+In particular
+\begin{equation}\label{eq:limit-endpoint}
+ Y_i^{(N)}(T_N)\longrightarrow Y_i^*:=Y_i(T_0),\qquad
+ |Y_i^*|\le R_l\quad(i=(l,d)),
+\end{equation}
+since $l<N$ eventually and the terminal node bound applies.
+
+On any $[0,b]$ with $b<T_0$, choose $j$ with $s_j>b$.
+For all sufficiently large $N$ the finite generation $j$ starts
+after $b$. Every label with $l>j$ is passive throughout $[0,b]$
+and satisfies $|Y_i^{(N)}|\le C R_l$ there, including inside steps.
+By \eqref{eq:tail} and \eqref{eq:round},
+$\sum_{l,d}\omega_{l,d}^{2k}R_l^2<\infty$ for every integer $k\ge0$.
+Consequently the convergence on $[0,b]$ is uniform in each norm
+\[
+ \|Y\|_{(k)}^2=\sum_i\omega_i^{2k}|Y_i|^2.
+\]
+This passes both the energy and the integral equations in
+\eqref{eq:limit-system} to the limit on $[0,T_0)$.
+Multiplication by $\omega_i$ maps the space of finite $(k+1)$-norm
+boundedly to the space of finite $k$-norm. The function $S$ is
+quadratic and continuous in the unweighted space. Thus the integral
+equations give one continuous derivative in every norm, and induction
+gives all time derivatives.
+
+Define
+\[
+ w(s,x)=\sum_i\frac{x_i(s)}{\omega_i}e_{\omega_i}(x),\qquad
+ w_s(s,x)=\sum_i v_i(s)e_{\omega_i}(x).
+\]
+All mixed derivatives converge locally uniformly in time and
+uniformly up to both spatial endpoints. Indeed, for integers $m,h\ge0$
+and any set of indices $I$,
+\[
+ \sum_{i\in I}\omega_i^m|\partial_s^h Y_i|
+ \le \left(\sum_{i\in I}\omega_i^{-2}\right)^{1/2}
+     \|\partial_s^hY\|_{(m+1)} .
+\]
+The first factor tends to zero on tails since the frequencies are
+distinct positive integers. The series give real Dirichlet data and
+$\|w_x\|_2^2=S$ by orthogonality of the normalized cosines.
+In particular $w_{ss}+(\beta+\|w_x\|_2^2)Aw=0$.
+
+\paragraph{Energy at high frequencies and at the terminal time.}
+Let $I_j=\{j,j+1\}\times\{F,G\}$. On the open interval
+$(s_j,s_{j+1})$ each fixed time lies in generation $j$ of every
+sufficiently large truncation. Thus $|Y_i(s)|\le C R_l$ for
+$i=(l,d)\notin I_j$ by the arc bound in Section~\ref{sec:local}.
+Continuity gives the bound on the closed
+interval, including each join from both sides.
+The energy identity gives $E\le C_E\sum_i|Y_i|^2$.
+We take $J$ large enough that the bound $2C^2\sum_l R_l^2$
+for the contribution outside $I_j$ is less than $E/(2C_E)$.
+It follows that throughout each closed generation
+\begin{equation}\label{eq:limit-escape}
+ \sum_{i\in I_j}|Y_i(s)|^2\ge c_{\rm a}>0,\qquad
+ \sum_i\omega_i^{4\sigma}|Y_i(s)|^2\asymp\lambda_j^{4\sigma}
+ \quad(\sigma>0).
+\end{equation}
+Indeed, $\omega_i\asymp\lambda_j$ on $I_j$, and the passive
+contribution to the weighted sum is bounded uniformly in $j$ for
+each fixed $\sigma$.
+
+Write $Y_i^*=(x_i^*,v_i^*)$ and reconstruct $(w_*,z_*)$ by the
+same two sine series from these coordinates. By
+\eqref{eq:limit-endpoint} both profiles are smooth, with every even
+spatial derivative vanishing at the endpoints.
+Convergence against finitely supported modal tests and the uniform
+energy bound give
+$(w,w_s)\rightharpoonup(w_*,z_*)$ in $H^1_0\times L^2$ by density.
+With $S_*=\sum_i(x_i^*)^2$ the energy of this pair is
+\[
+ E_*=\sum_i(v_i^*)^2+\beta S_*+\tfrac12 S_*^2
+ \le 2(1+\beta)\sum_l R_l^2+2\left(\sum_l R_l^2\right)^2\le E/2
+\]
+for the same sufficiently large choice of $J$.
+
+\paragraph{Upper and lower bounds on the spectral tail.}
+For fixed construction parameters, \eqref{eq:clock} and
+\eqref{eq:round} give constants $c_2,C_2>0$ with
+\begin{equation}\label{eq:limit-weight}
+ c_2 H_l\le \phi_p(\omega_i)\le C_2 H_l\quad(i=(l,d)).
+\end{equation}
+Indeed $\omega_i\asymp Ra^l$ and
+$\log(\ee+\omega_i)\asymp L+l$.
+For each $s<T_0$ all sufficiently high labels satisfy
+$|Y_i(s)|\le C\exp(-r_*H_l)$, and this holds at $T_0$ by
+\eqref{eq:limit-endpoint}. For any $0<r<r_*/C_2$, the weighted
+tail is bounded by a constant times
+$\sum_l\exp(-2(r_*-rC_2)H_l)<\infty$. The threshold for the
+tail can depend on $s$.
+
+To obtain a lower bound, keep a finite solution fixed and consider
+the transfer of a single oscillator in its actual coefficient.
+For every present label and every two times $s,s'\in[0,T_N]$,
+\begin{equation}\label{eq:limit-bothways}
+ |Y_i^{(N)}(s')|\le C_3\exp(C_3 H_l)|Y_i^{(N)}(s)| .
+\end{equation}
+Here $C_3$ is independent of $N,l,s,s'$. To see this, in the scaled
+time of any step the oscillator satisfies
+$x'=\rho v$, $v'=-\rho c x$, so
+$(cx^2+v^2)'=c'x^2$. Positivity of $c$ and the uniform step bounds
+on $c,c'$ and duration give a uniform bound in either direction
+on every part of a step, independently of $\rho$.
+The path between the two times meets at most two far portions,
+one in $j<l-K$ and one in $j>l+K$. On each, Lemma~\ref{lem:far}
+bounds the product of complete steps and its inverse by
+$C_K\exp(\xi H_l)$. Partial endpoint steps cost a fixed factor.
+For the remaining generations the total number of steps is at most
+$C\sum_{|j-l|\le K}H_j\le C_K H_l$ by \eqref{eq:clockest}.
+Multiplying the step bounds there proves \eqref{eq:limit-bothways}.
+This argument applies to the coordinate of an active oscillator as
+well, since it solves the linear equation with the coefficient
+prescribed by the given trajectory.
+
+The constant extension and coordinate convergence pass
+\eqref{eq:limit-bothways} to every pair of times in $[0,T_0]$,
+including the terminal coordinates. For each $j$, choose
+$i_j=(l_j,d_j)\in I_j$ with $|Y_{i_j}(s_j)|^2\ge c_{\rm a}/4$ by
+\eqref{eq:limit-escape}. Then for every $s\in[0,T_0]$,
+\[
+ |Y_{i_j}(s)|^2\ge \frac{c_{\rm a}}{4C_3^2}\exp(-2C_3H_{l_j}) .
+\]
+Since $l_j\in\{j,j+1\}$, these frequencies tend to infinity.
+For $r>C_3/c_2$, \eqref{eq:limit-weight} shows that the weighted
+summands fail to tend to zero. This proves a finite positive
+$\phi_p$ radius at all the stated times.
+
+This lower bound also tests the spectral gap condition in the
+introduction. Given any sufficiently large integer $k$, choose
+$j$ minimal with $cRa^j>k$, where $c>0$ is a common lower comparison
+constant for $\omega_{i_j}/(Ra^j)$. Then
+$k<\omega_{i_j}\le Ck$ and $H_{l_j}\le C'k$. After the fixed
+rescaling below, the initial physical energy beyond $k$ is at
+least $c'\exp(-C''k)$. This rules out the displayed tail condition
+of \cite[Definition~2.2]{GGgap} in the full sine basis.
+
+On any compact interval
+before $T_0$, the derivative of $c$ in physical time is bounded.
+The same oscillator energy identity on that whole interval shows
+that $|Y_i(s)|$ and $|Y_i(0)|$ are comparable uniformly in $i$.
+It follows that summability with any fixed nonnegative energy weight
+is equivalent at any two preterminal times. In particular the entire
+set of admissible radii is constant before $T_0$.
+
+\paragraph{The classical string.}
+Put $T=\sqrt\beta\,T_0$ and
+$u(t,x)=\beta^{-1/2}w(t/\sqrt\beta,x)$.
+At $s=t/\sqrt\beta$ we have $u_t=\beta^{-1}w_s$,
+$u_{tt}=\beta^{-3/2}w_{ss}$ and $\|u_x\|_2^2=\beta^{-1}S$.
+These identities give \eqref{eq:string} with data
+$(u_0,u_1)=(u(0),u_t(0))$. The energy and trace satisfy
+\[
+ \HH(u,u_t)=\beta^{-2}E,\qquad
+ (u_*,v_*)=(\beta^{-1/2}w_*,\beta^{-1}z_*),\qquad
+ \HH(u_*,v_*)=\beta^{-2}E_* .
+\]
+In particular $\beta^{-2}E=2\,002\,000$ and
+$\beta^{-2}E_*\le 1\,001\,000$. The fixed rescaling preserves weak
+convergence. The positive gap
+$\beta^{-2}(E-E_*)$ rules out every strongly converging subsequence
+at $T$ by continuity of energy. At every occupied frequency,
+\[
+ E_{\omega_i}(u,u_t)=\beta^{-1}x_i^2+\beta^{-2}v_i^2 ,
+\]
+and the same formula holds for the trace. Thus the rescaling
+preserves the spectral radii and gives \eqref{eq:radius}.
+For fixed $\sigma>0$ and $s\in[s_j,s_{j+1}]$,
+\eqref{eq:limit-escape} gives
+$\log Z_\sigma(t)=4\sigma j\log a+O(1)$.
+Since $T-t=\sqrt\beta\,(T_0-s)$, \eqref{eq:limit-clock} gives
+\eqref{eq:lograte}. In particular the divergence holds along the
+entire approach to $T$.
+
+For uniqueness let $\wt u$ be another smooth solution with these
+data, $d=u-\wt u$ and $c_f=1+\|f_x\|_2^2$. On a common compact
+time interval the difference energy
+$D=\|d_t\|_2^2+c_u\|d_x\|_2^2$ satisfies
+\[
+ D'=c_u'\|d_x\|_2^2
+    +2(c_{\wt u}-c_u)\langle A\wt u,d_t\rangle\le C D .
+\]
+Indeed $|c_{\wt u}-c_u|\le(\|u_x\|_2+\|\wt u_x\|_2)\|d_x\|_2$.
+Gronwall's inequality gives $d=0$. Any smooth continuation through
+$T$ would give a strong energy trace there. Thus $T$ is the maximal
+smooth lifespan, proving Theorem~\ref{thm:main}.
+
+\paragraph{Spatial Gevrey regularity and the boundary.}
+Here $s\ge1$ denotes a Gevrey order. For a real $L^2$ pair $(q,v)$,
+summability of $\sum_n\exp(2r n^{1/s})E_n(q,v)$ for some $r>0$
+is equivalent to each $f\in\{q,v\}$ having a smooth representative
+on $[0,\pi]$ with
+\begin{equation}\label{eq:limit-compatible}
+ \|f^{(k)}\|_\infty\le C D^k(k!)^s,\qquad
+ f^{(2k)}(0)=f^{(2k)}(\pi)=0\qquad(k\ge0)
+\end{equation}
+for some $C,D>0$. These are precisely the bounds for a smooth
+odd $2\pi$-periodic Gevrey extension, since the even derivatives
+are the matching conditions at both reflection points.
+For a smooth solution of \eqref{eq:string} the boundary conditions
+on these derivatives follow recursively from the boundary values and
+$\partial_t^2\partial_x^{2k}u=c_u\partial_x^{2k+2}u$, and then by
+time differentiation for $u_t$.
+
+Indeed, from spectral summability, Cauchy--Schwarz bounds
+$\sum_n n^k|f_n|$ by
+\[
+ \left(\sum_n\exp(2r n^{1/s})|f_n|^2\right)^{1/2}
+ \left(\sum_n\exp(-r n^{1/s})\right)^{1/2}
+ \sup_{y>0} y^k\exp(-r y^{1/s}/2).
+\]
+The supremum is one for $k=0$ and equals
+$(2sk/(\ee r))^{sk}\le(2s/r)^{sk}(k!)^s$ for $k\ge1$.
+Termwise differentiation gives \eqref{eq:limit-compatible}.
+Conversely, integrate the sine coefficient by parts $k$ times.
+The boundary terms vanish by the even derivative conditions and the
+sine zeros. Thus $|f_n|\le C' D^k(k!)^s n^{-k}$.
+Using $k!\le k^k$ for $k\ge1$ and taking
+$k=\lfloor(n/(2D))^{1/s}\rfloor$ gives $|f_n|\le C'2^{-k}$, hence
+$|f_n|\le 2C'\exp(-(\log 2)(n/(2D))^{1/s})$.
+Any smaller positive exponent coefficient gives the required
+summability, including the factor $n^2$ for $q$.
+These estimates also identify summability at every $r>0$ with
+\eqref{eq:limit-compatible} for every $D>0$, allowing $C$ to depend
+on $D$. Since $n^{1/s}=o(\phi_p(n))$ for each $s>1$,
+the latter conclusion holds for the same data, every state before
+breakdown and the weak trace, simultaneously for all such $s$.

@@ -1,0 +1,140 @@
+\section{Variation during a long stay}\label{sec:stationary}
+Fix a half of an edge in generation $j$ at mark $m$. Number its
+nodes $s=0,\ldots,n$ in chronological order, where $n=n_m$.
+Thus $d_s=s$ on an incoming half and $d_s=n-s$ on an outgoing
+half. By \eqref{eq:clockest}, $H_j\le n\le C H_j$, including the
+case $j(m)=j+1$. Write $\Delta X_s=X_{s+1}-X_s$ and set
+\[
+ h_s=\min(d_s,d_{s+1}),\qquad
+ V_s=\max\{\delta_j,|\Delta z_{s,\mathrm{act}}|\}
+ \qquad(0\le s<n).
+\]
+The norm here is unweighted. In particular $V_s$ bounds the
+increment of the internal pair.
+
+\begin{lemma}\label{lem:variation}
+There are constants $C,D_*$ such that for all sufficiently large
+$J$, every capped solution and every integer $D\ge D_*$ satisfy
+\begin{equation}\label{eq:variation}
+ \sum_{s<n} V_s\le C,\qquad
+ \sum_{\substack{s<n\\h_s\ge D}}V_s
+ \le C\big(H_j\delta_j+\eps+\ee^{-\alpha D}\big).
+\end{equation}
+In particular the second sum tends to zero uniformly, taking
+first the upper limit as $J\to\infty$ and then $D\to\infty$.
+In the middle of either half,
+\begin{equation}\label{eq:central}
+ V_s\le C\delta_j\qquad\text{if}\qquad n/4\le d_s\le 3n/4 .
+\end{equation}
+The bounds in \eqref{eq:variation} hold also for the variation
+of the actual step means $\mbar_s$ and, with constant $C_K$, of
+the matrices $W_{i,s}$ for every passive label in its band.
+For these sequences we count a difference only when both
+returns belong to the indicated set. The means have bounded
+total variation per generation.
+\end{lemma}
+
+\begin{proof}
+Write $u_s$ for the internal pair and $y_s$ for the external
+pair, setting $y_s=0$ on a planar edge. By \eqref{eq:profile}
+and \eqref{eq:trialbox},
+\[
+ |u_s-M_m^0|\le \eps+C\ee^{-\mu d_s},\qquad
+ |y_s|\le C\ee^{-\alpha d_s}.
+\]
+Put $v_s=\Delta u_s$. It follows that
+$V_s\le |v_s|+C\ee^{-\alpha h_s}+\delta_j$.
+For two consecutive inputs the passive term of
+Lemma~\ref{lem:difference} satisfies
+\[
+ B_s=\sum_{i\ \mathrm{passive}} R_l|\Delta z_{i,s}|
+ \le C a^{-j}\sum_{l<j}a^l R_l^2+C\sum_{l\ge j}R_l^2
+ =o(\delta_j).
+\]
+Indeed the first sum uses the slow increment constraint and
+\eqref{eq:round}, the second uses just the radii, and both
+estimates follow from \eqref{eq:tail}. This argument applies
+even next to a switch endpoint.
+
+Let $A$ be the internal derivative at the marked orbit for the
+ideal frequencies. For any $0<\theta\le1$ we can take $D_*$ and
+then $J$ sufficiently large that, whenever $h_s,h_{s+1}\ge D_*$,
+\[
+ f_s=v_{s+1}-A v_s,\qquad
+ |f_s|\le\theta |v_s|+C\big(\ee^{-\alpha h_s}+\delta_j\big).
+\]
+Indeed the two returns have the same section and both inputs
+approach the mark uniformly as $D_*,J$ grow. Their stored active
+outputs are exact, so the internal difference of these outputs
+is $v_{s+1}$. Apply \eqref{eq:localdifference} with the marked
+derivative, taking the input at $s+1$ first and the input at $s$
+second. Its internal component on the input difference is
+$A v_s$ by the block splitting at the mark. The error is at most
+$\theta|\Delta z_{s,\mathrm{act}}|+C B_s$ once
+$C(\eps+\ee^{-\mu D_*})\le\theta$, giving the claim.
+
+For $D\ge D_*$ the indices $h_s\ge D$ form an integer interval
+$[b,t]$ if nonempty. Both $|v_b|$ and $|v_t|$ are bounded by
+$C(\eps+\ee^{-\mu D})$. For the stable and unstable projections
+$P^-,P^+$ of $A$ we have
+$\|A^k P^-\|+\|A^{-k}P^+\|\le C q^k$ for $k\ge0$ and a common
+$0<q<1$. Propagating the stable component from $b$ and the
+unstable one from $t$ yields
+\[
+ |v_s|\le C_1\left(q^{s-b}|v_b|+q^{t-s}|v_t|
+              +\sum_{r=b}^{t-1} q^{|s-r|}|f_r|\right).
+\]
+Here the stable sum uses $A^{s-1-r}P^-$ for $r<s$ and the
+backward sum uses $-A^{s-1-r}P^+$ for $r\ge s$. The factor $q^{-1}$
+is absorbed into $C_1$. This also covers a single index.
+
+Choose $0<\lambda\le\alpha$ with $q\ee^\lambda<1$ and put
+\[
+ G_s=\delta_j+(\eps+\ee^{-\alpha D})
+      \big(\ee^{-\lambda(s-b)}+\ee^{-\lambda(t-s)}\big).
+\]
+We have $h_s=D+s-b$ or $h_s=D+t-s$, so
+$\ee^{-\alpha h_s}\le G_s$. Also
+$G_r/G_s\le\ee^{\lambda|r-s|}$. Divide by $G_s$ in the preceding
+estimate for $v_s$. The endpoint terms are bounded, and the
+terms involving $\ee^{-\alpha h_r}+\delta_j$ are bounded by a
+convergent geometric sum. The coefficient of
+$\max_{b\le r\le t}(|v_r|/G_r)$ is at most
+\[
+ C_1\theta\sum_{k\in\Z}(q\ee^\lambda)^{|k|}.
+\]
+Choose $\theta$ to make this at most $1/2$ before fixing $D_*$
+and the threshold on $J$. Thus $|v_s|\le C G_s$ and $V_s\le C G_s$.
+Summing the two geometric series proves the second estimate
+in \eqref{eq:variation}. It is automatic for an empty interval.
+Adding at most $D_*$ bounded increments to the estimate at
+$D=D_*$ and using \eqref{eq:clockest} proves the first.
+
+Keep $D=D_*$. In the range of \eqref{eq:central} the distances
+from $s$ to both ends of $[b,t]$ are at least $n/4-D_*-1$.
+By $n\ge H_j$ and \eqref{eq:tail},
+$\ee^{-\lambda n/4}=o(\delta_j)$ uniformly. This proves
+\eqref{eq:central}, also with either cutoff shifted by any fixed
+number of returns.
+
+Finally, for adjacent returns with $h_s,h_{s+1}\ge D_*$,
+Lemma~\ref{lem:difference} gives
+$|\Delta\mbar_s|\le C V_s$ and
+$\|\Delta T_{i,s}\|\le C_K V_s$ in the band.
+The nominal return transfers differ from $U_{i,m}$ by
+$O_K(\ee^{-\mu h_s})$ by \eqref{eq:profile} and smooth dependence
+on the initial data and the stopping time. Their inverses obey
+the same estimate relative to $U_{i,m}^{-1}$. The factors in
+\eqref{eq:matchW} are uniformly bounded in the band. Taking a
+difference of the product in either order gives
+\[
+ \|\Delta W_{i,s}\|
+ \le C_K\big(V_s+\ee^{-\mu h_s}\big).
+\]
+The exponential has sum $O(\ee^{-\mu D})$ on $h_s\ge D$.
+The remaining shallow differences at $D=D_*$ are bounded and
+finite in number uniformly. This proves both variation estimates.
+There are only four edges per generation, with bounded means
+also on the flights. Thus including the jumps at the cuts and
+middles adds a bounded amount to the variation of the means.
+\end{proof}

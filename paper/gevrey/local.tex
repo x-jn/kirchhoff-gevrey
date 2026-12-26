@@ -1,0 +1,347 @@
+\section{Trial tables and short arcs}\label{sec:local}
+
+Throughout the construction the constants of \eqref{eq:modal} are
+$\beta,E$. In the notation of \cite[Section 3]{Xu} both offsets
+$B,G$ vanish. We use the same active width $\eps$ in every
+generation. The smaller scale $\delta_j$ will control changes
+between successive returns in the middle of a long stay.
+
+\subsection{A convex set of tables}
+
+Fix $N\ge1$ and any allowed counts. At each section node $s$ store
+the pairs $z_{i,s}=(x_{i,s},v_{i,s})$ through generation $N$,
+omitting the marked $F$ pair. At a shared middle identify the
+entries of the two incident edges by physical label, including
+any entry external on one side and passive on the other.
+Apply the constraints of each incident edge in its own chart.
+In step formulas $s,s+1$ always belong to the same edge.
+Write $z_{s,\rm act}$ for the stored active coordinates. Use
+Euclidean length on a pair and set
+\[
+ |h|_{s,\lambda}=\max\big\{|h_{\rm int}|,
+                      \ee^{\lambda d_s}|h_{\rm ext}|\big\}
+\]
+on these coordinates, omitting the external term on a planar edge.
+Use $|h|$ for the unweighted norm.
+
+For every edge of generation $j$ impose, with $i=(l,d)$,
+\begin{equation}\label{eq:trialbox}
+ \begin{aligned}
+ |z_{s,\rm act}-a_s^0|_{s,\alpha}&\le\eps,\\
+ |z_{i,s}|&\le R_l
+     &&\text{on passive entries and external endpoints},\\
+ |z_{i,s+1}-z_{i,s}|&\le C_{\rm slow}\rho_i R_l
+     &&\text{on every step for $l<j$}.
+ \end{aligned}
+\end{equation}
+All labels in the last line are passive on the entire edge.
+To choose $C_{\rm slow}$, take $D_0$ strictly above the uniform
+bound on nominal durations, $C_0$ above the bound on $\|\osc(c)\|$
+from energy $E$, and $c_1$ above the bound on $\rho_i$ for $l<j$
+in \eqref{eq:round}. Take
+$C_{\rm slow}>D_0 C_0\exp(D_0 C_0 c_1)$.
+These constants can be fixed on the original compact box.
+In particular if a step of duration at most $D_0$ propagates
+a pair of initial length at most $R_l$ by the oscillator equation
+in such a coefficient, integration gives the last inequality for
+$l<j$.
+
+These constraints give a compact convex set by the closed norm
+bounds on affine functions, linear identifications and bounds on
+all coordinates. To see nonemptiness, use the nominal active
+profiles at interior nodes. At each middle $C_m$, including both
+global ends, use the marked internal value $M_m^0$. Set all
+external endpoints and passive entries to zero. By \eqref{eq:profile}
+the weighted cost at either copy of a middle is at most
+$C\ee^{-(\mu-\alpha)n_m}=o(\eps)$ by \eqref{eq:reserve}.
+The slow increments vanish. On any trial the external pair at any
+depth has length at most $C\ee^{-\alpha d_s}$.
+
+\subsection{True arcs on the whole trial set}
+
+For fixed $q\ge0$ write $\Sigma_q=\sum_{l\ge0}a^{ql}R_l^2$.
+By \eqref{eq:tail}, $\Sigma_q=o(\eps^b)$ for each fixed $b>0$.
+At each node, restore the omitted pair with label $f_s$ by
+\[
+ x_{f_s}=0,\qquad
+ v_{f_s}=\left(E-\sum_{i\ne f_s}v_{i,s}^2
+             -M_\beta\Big(\sum_{i\ne f_s}x_{i,s}^2\Big)\right)^{1/2}.
+\]
+The nominal root has a uniform positive margin. The active
+deviation changes the radicand by $O(\eps)$, and the passive
+contribution changes it by $O(\Sigma_0)$ since there are at most
+two labels per generation. Thus the root stays uniformly positive.
+
+Start the full finite flow independently at each step source.
+In generation time the energy identity in \eqref{eq:modal} follows
+by differentiation. It bounds the total squared length of all pairs
+and gives $\beta\le c\le C$, so the flow exists throughout $[0,D_0]$.
+For the passive labels $\mathcal P$ of this edge put
+\[
+ W=\sum_{i\in\mathcal P}(1+\rho_i^2)(c x_i^2+v_i^2).
+\]
+At the start $W\le C(\Sigma_0+\Sigma_2)$ by \eqref{eq:round}.
+While $W\le1$ the identities
+\[
+ c'=2\sum_i\rho_i x_i v_i,\qquad
+ c''=2\sum_i\rho_i^2(v_i^2-cx_i^2)
+\]
+give uniform bounds on both derivatives. Indeed the active
+frequencies in this time unit are bounded, and the passive parts
+are bounded by $C W$. Since $(c x_i^2+v_i^2)'=c'x_i^2$, we have
+$|W'|\le C W$ while $W\le1$. For large $J$, Gronwall's inequality
+excludes a first hit of one on $[0,D_0]$.
+The same single-pair identity bounds the propagators in this
+coefficient in both directions on every subinterval, uniformly
+in the tested frequency. Thus each passive pair $Z_i=(x_i,v_i)$
+on the arc satisfies
+\[
+ \sup_{[0,D_0]}|Z_i|\le C R_l,\qquad
+ \sup_{[0,D_0]}|Z_i-Z_i(0)|\le C\rho_i R_l .
+\]
+The second estimate follows by integration. All these bounds
+use only the original compact box and the fixed clock constants.
+
+Write $u=z_{s,\rm act}$ and let $F_s(u)$ be the ideal active step
+at frequencies $\rho_i^0=a^{-j}\Omega_i$, with its own positive
+energy lift, prescribed crossing and projection onto the receiving
+stored coordinates. Thus $F_s(a_s^0)=a_{s+1}^0$. Use hats for this
+ideal motion from $u$ and superscript $0$ for the nominal motion
+from $a_s^0$. Write $\mathcal Z(t)$ for the vector of all active pairs along
+an arc, including the restored pair, and $c_s$ for its actual
+coefficient from all modes. On $[0,D_0]$ we have
+\[
+ \|\mathcal Z-\widehat{\mathcal Z}\|_{C^1}+\|c_s-\widehat c_s\|_\infty
+ \le C(\Sigma_0+R^{-1}a^{-j})=O(\eps^2).
+\]
+In fact the initial lift error is $O(\Sigma_0)$, the passive
+squared positions have sum $O(\Sigma_0)$ throughout, and
+\eqref{eq:round} controls the error of the active frequencies.
+Gronwall's inequality for the bounded active system gives the
+state estimate, and the equations give the derivative estimate.
+Here $R\ge\ee^{4J}$. Smooth dependence on the active input gives
+an additional $O(\eps)$ in comparing with the nominal motion.
+
+At the nominal stop the derivative of the receiving marked
+position is bounded below by a positive constant, by the velocity
+margin and the lower bound on the active frequency. The uniform
+bounds on the active accelerations preserve a positive lower
+bound in a common small window about each nominal stop, contained
+in $(0,D_0)$. The preceding comparisons preserve this bound up to
+a fixed factor and the opposite signs at the two ends of the
+window. Hence the actual crossing there exists uniquely, with
+positive velocity. Its time $\tau_s$ satisfies
+\[
+ |\tau_s-\widehat\tau_s|\le C\eps^2,\qquad
+ |\tau_s-\tau_s^0|\le C\eps .
+\]
+All stops stay in a fixed compact subinterval of $(0,D_0)$.
+The times and stopped outputs are continuous on the trial set by
+continuous dependence and transversality. Use $Y_s$ for the
+projection of $\mathcal Z(\tau_s)$ onto the receiving stored active pairs,
+so $\widehat Y_s=F_s(u)$.
+
+Define the mean $\mbar_s=\tau_s^{-1}\int_0^{\tau_s}c_s(t)\,dt$
+and the transfer $T_{i,s}=\Psi_{i,s}(\tau_s)$ by
+\[
+ \Psi_{i,s}(0)=\Id,\qquad \Psi_{i,s}'=\rho_i\osc(c_s)\Psi_{i,s}.
+\]
+These are continuous in the trial. Each transfer has determinant one
+because its generator has trace zero. Use $T_{i,s}^0$ for the
+corresponding nominal transfer at the ideal frequency and $\mbar_s^0$
+for the nominal mean. Uniformly on all trials,
+\begin{equation}\label{eq:returncompare}
+ |\mbar_s-\mbar_s^0|\le C\eps,\qquad
+ \|T_{i,s}-T_{i,s}^0\|\le C_K\eps
+ \quad\text{for $i$ passive in a band}.
+\end{equation}
+The first bound holds on every step by the lower duration bound.
+For the second, variation of constants at equal times costs at most
+$C(|\rho_i-\rho_i^0|+\rho_i^0\|c_s-c_s^0\|_\infty)$ using the
+uniform propagator bounds. Changing the stop costs at most
+$C\rho_i|\tau_s-\tau_s^0|$. The frequencies in a band are bounded
+in terms of $K$. The same argument for an active oscillator compared
+to the ideal motion from $u$ gives a matrix error $O(\eps^2)$.
+
+\subsection{The active residual and joins}
+
+Put $A_s=DF_s(a_s^0)$. On the entire trial set we claim
+\begin{equation}\label{eq:localresidual}
+ r_s=Y_s-a_{s+1}^0-A_s(z_{s,\rm act}-a_s^0),\qquad
+ |r_s|_{s+1,\alpha}\le C\eps^2 .
+\end{equation}
+The comparison with the ideal motion from $u$ gives
+$|Y_s-F_s(u)|\le C\eps^2$. Uniform second derivative bounds give
+the unweighted Taylor estimate. On a switch return the external
+pair is retained. Its matrix comparison error multiplies its
+initial length $O(\ee^{-\alpha d_s})$. For the Taylor estimate
+write the ideal external output as $T(u)u_{\rm ext}$, with $T$
+the stopped oscillator matrix, a smooth function of the active
+input with uniformly bounded derivatives through order two.
+For $a_0=a_s^0$ and $h=u-a_0$ its remainder is
+\[
+ [T(u)-T(a_0)-DT(a_0)h](a_0)_{\rm ext}
+       +[T(u)-T(a_0)]h_{\rm ext}.
+\]
+Its length is at most $C\eps^2\ee^{-\alpha d_s}$ by
+\eqref{eq:profile} and \eqref{eq:trialbox}. The depths change
+by one on a return and both vanish on a central flight, proving
+\eqref{eq:localresidual}.
+
+For a join inside one edge suppose the stored active equation
+$Y_s=z_{s+1,\rm act}$ holds. Then all active positions agree there,
+including the omitted one since its position is zero. Let $[c]$
+be the next starting coefficient minus the preceding final one.
+For $l<j$ the difference of the passive pairs at the join is at
+most $C\rho_i R_l$ by integration on the arc and the last line of
+\eqref{eq:trialbox}. For $l\ge j$ use $C R_l$. Taking differences
+of squares gives
+\begin{equation}\label{eq:localjump}
+ |[c]|\le C a^{-j}\Sigma_1+C\sum_{l\ge j}R_l^2=o(\delta_j).
+\end{equation}
+Here we used \eqref{eq:tail} and $\Sigma_1=o(\eps)$.
+Thus when the stored active equations hold, the sum over such
+joins in generation $j$ is $O(H_j\delta_j)=o(1)$. This estimate
+requires no passive recurrence.
+
+\subsection{Differences of stopped arcs}
+
+\begin{lemma}\label{lem:difference}
+Compare two trial steps on the same edge with the same $J,R$ and
+frequency array. The cutoffs and counts may differ. Use either
+the same nominal step or two returns on the same half with both
+source depths at least $D$, for $D$ sufficiently large.
+Extend missing passive pairs by zero. Write $\Delta$ for first
+minus second and set
+\[
+ b=|\Delta z_{s,\rm act}|,\qquad
+ B=\sum_{i=(l,d)\in\mathcal P}R_l|\Delta Z_i(0)|.
+\]
+Here each difference uses the source index of the respective step.
+Uniformly in the trials,
+\begin{equation}\label{eq:localdifference}
+ \begin{aligned}
+ \|\Delta c_s\|_{\infty,[0,D_0]}+|\Delta\tau_s|
+                   +|\Delta\mbar_s|&\le C(b+B),\\
+ \|\Delta(T_{i,s}^{\pm1})\|&\le C\rho_i(b+B),\\
+ |\Delta Y_s-A\Delta z_{s,\rm act}|&\le \theta b+C B .
+ \end{aligned}
+\end{equation}
+The transfer bound holds at any common tested frequency $\rho_i>0$.
+For the same nominal step use $A=A_s$ and $\theta=C\eps$.
+For deep returns use the limiting marked derivative of this half
+or the nominal derivative at any source depth at least $D$ on it,
+with $\theta=C(\eps+\ee^{-\mu D})$. All active norms here are
+unweighted. The constants can be taken uniform on the original
+compact box.
+\end{lemma}
+
+\begin{proof}
+Write $X(t)$ for the sum of the passive squared positions and $V$
+for the sum of the passive squared initial velocities. The zero
+extensions solve the same oscillator equations as the other passive
+pairs in their respective coefficients. Variation of constants and
+the uniform propagator bounds give
+\[
+ |\Delta Z_i(t)|\le C|\Delta Z_i(0)|
+                    +C\rho_i R_l\|\Delta c_s\|_\infty .
+\]
+Consequently
+\[
+ |\Delta X(0)|+|\Delta V|\le C B,\qquad
+ \|\Delta X\|_\infty\le C B+C\Sigma_1\|\Delta c_s\|_\infty .
+\]
+Write the active lift and evolution as
+\[
+ \mathcal Z(0)=\mathcal L(u,X(0),V),\qquad
+ \mathcal Z'=\mathcal F(\mathcal Z,X,\rho_{\rm act}).
+\]
+The ideal versions use $X=V=0$ and $\rho_{\rm act}^0$.
+These maps have bounded derivatives through order two on the
+relevant neighborhoods by the positive lift margin and bounded
+active rates. For deep returns both inputs are within
+$C(\eps+\ee^{-\mu D})$ of the same marked input by
+\eqref{eq:profile}. Thus in either case the inputs lie in a common
+smooth chart and the joining segment stays in its domain.
+
+The lift and Gronwall's inequality give
+$\|\Delta \mathcal Z\|_\infty\le C(b+B+\|\Delta X\|_\infty)$.
+Subtract $c_s=\beta+X+\sum_{\rm act}x_i^2$ and absorb the term with
+$\Sigma_1=o(1)$. We obtain
+\[
+ \|\Delta c_s\|_\infty+\|\Delta \mathcal Z\|_\infty\le C(b+B),\qquad
+ \|\Delta X\|_\infty\le C B+C\eps^2 b .
+\]
+To compare with the difference of the two ideal motions from
+their respective inputs, put $Q=\Delta \mathcal Z-\Delta\widehat{\mathcal Z}$.
+Then
+\[
+ |Q(0)|\le C(B+\eps^2 b),\qquad
+ |Q'|\le C|Q|+C(B+\eps^2 b).
+\]
+Indeed in subtracting the lifts, the terms involving the passive
+increments cost $C B$. The averages of the input derivatives
+along the actual and ideal segments differ by $O(\Sigma_0)$.
+For the vector fields, the two actual frequency vectors agree, as
+do the two ideal ones. The averaged state derivatives differ by
+$O(\eps^2)$ by the single-arc comparison, the bound on $X$ and
+\eqref{eq:round}. They act on an ideal difference of size $O(b)$,
+and the term with $\Delta X$ obeys the preceding bound.
+Gronwall therefore gives $\|Q\|_\infty\le C(B+\eps^2 b)$.
+
+Let $\ell$ extract the receiving marked position, and use subscripts
+$1,2$ for the two arcs and their stops. Set
+\[
+ v_*=\int_0^1 \mathcal Z'_1(\tau_2+t\Delta\tau)\,dt ,
+ \qquad
+ \widehat v_*=\int_0^1
+   \widehat{\mathcal Z}'_1(\widehat\tau_2+t\Delta\widehat\tau)\,dt .
+\]
+Both normal components $\ell v_*,\ell\widehat v_*$ are uniformly
+positive. For the same step the stops lie in a common crossing
+window. For deep returns the nominal stops converge uniformly
+to the same marked period by \eqref{eq:profile}, so both segments
+remain in a common window of positive normal speed for large
+$D,J$. By the single-arc estimates and the ideal acceleration
+bound, $|v_*-\widehat v_*|\le C\eps^2$.
+The crossing and output equations are
+\[
+ \Delta\tau=-\frac{\ell\Delta \mathcal Z(\tau_2)}{\ell v_*},\qquad
+ \mathcal Z_1(\tau_1)-\mathcal Z_2(\tau_2)=\Delta \mathcal Z(\tau_2)+v_*\Delta\tau
+\]
+and likewise for the ideal arcs. In particular
+$|\Delta\tau|\le C(b+B)$, which gives the mean estimate by the
+positive lower duration bound. Since
+$\|\Delta\widehat{\mathcal Z}'\|_\infty\le C b$ by smooth dependence,
+\[
+ |\Delta \mathcal Z(\tau_2)-\Delta\widehat{\mathcal Z}(\widehat\tau_2)|
+ \le \|Q\|_\infty+C b|\tau_2-\widehat\tau_2|
+ \le C(B+\eps^2 b).
+\]
+Subtracting the two crossing equations, and then the two stopped
+outputs and projecting, gives
+\[
+ |\Delta\tau-\Delta\widehat\tau|
+      +|\Delta Y_s-\Delta\widehat Y_s|\le C(B+\eps^2 b).
+\]
+The ideal stopped outputs use a common smooth map. For deep returns
+this is the local return near the marked period by uniqueness of the
+crossing in that window. Integrating its derivative along the input
+segment proves the stated last inequality by \eqref{eq:profile} and
+the uniform second derivative bound.
+
+Finally, at any common tested frequency, variation of constants at
+equal times costs $C\rho_i\|\Delta c_s\|_\infty$ in matrix norm, and
+the stop change costs $C\rho_i|\Delta\tau|$. The inverse estimate
+follows from the difference identity for inverses and the uniform
+propagator bounds.
+\end{proof}
+
+For two successive return inputs on one half of a single trial,
+the passive term satisfies
+\[
+ B\le C a^{-j}\Sigma_1+C\sum_{l\ge j}R_l^2=o(\delta_j)
+\]
+by \eqref{eq:trialbox}. Thus Lemma~\ref{lem:difference} applies
+on the deep part of a half with this error even before imposing
+any passive equations.

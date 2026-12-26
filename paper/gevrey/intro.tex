@@ -1,0 +1,274 @@
+\section{The result and its scope}\label{sec:intro}
+A vibrating string whose tension depends on its total elongation
+has a common wave speed for all its Fourier modes. In Kirchhoff's
+model \cite[Lecture XXIX, \S7]{Kirchhoff}, the changing tension
+couples the modes even in the absence of an applied force. We
+study the classical law in which the squared wave speed is one
+plus the squared $L^2$ norm of the slope. The speed is bounded
+above and away from zero by the conserved energy. Can the
+string develop a singularity in finite time if its initial Fourier
+coefficients decay almost exponentially?
+
+Two results delimit the question. Quasi-analytic data give global
+solutions under a divergent integral condition on the weight
+\cite{Nishihara,GGqa}. At the other end, the smooth unforced
+example of Xu \cite{Xu} has an energy cascade on the integer
+spectrum. Its rate of growth turns out to exclude every finite
+Gevrey order for its initial data. We construct a faster cascade.
+One pair of data belongs to every Gevrey class of order greater
+than one, with every positive radius. Within the finer scale
+$n/\log^p(\ee+n)$ we locate the exact threshold in $p$ and prescribe
+the order at which the radius is positive and finite.
+
+\subsection{The equation and the result}
+
+On $(0,\pi)$ with Lebesgue measure let $A=-\partial_x^2$ with
+Dirichlet boundary conditions. The functions
+$e_n(x)=\sqrt{2/\pi}\sin(nx)$, $n=1,2,\ldots$, form an orthonormal
+basis with $Ae_n=n^2e_n$. Write $q_n=\langle q,e_n\rangle$, and set
+\[
+ E_n(q,v)=n^2|q_n|^2+|v_n|^2,\qquad
+ \HH(q,v)=\|v\|_2^2+\|q_x\|_2^2+\tfrac12\|q_x\|_2^4 .
+\]
+For a finite-energy state and a nonnegative weight $\phi$ let
+\[
+ \mathfrak r_\phi(q,v)=
+ \sup\big\{r\ge0:\ \sum_{n\ge1}\exp(2r\phi(n))E_n(q,v)<\infty\big\},
+ \qquad
+ \phi_p(n)=\frac{n}{\log^p(\ee+n)} .
+\]
+The supremum may be infinite. The argument of the weight is the
+frequency $n$, whereas $n^2$ is the eigenvalue. For a trajectory $u$ put
+\[
+ Z_\sigma(t)=\|A^{1/2+\sigma}u(t)\|_2^2+\|A^\sigma u_t(t)\|_2^2
+   =\sum_{n\ge1} n^{4\sigma} E_n(u(t),u_t(t)).
+\]
+
+\begin{theorem}\label{thm:main}
+For every $p>1$ there are real data $(u_0,u_1)$, a finite time
+$T>0$ and a unique maximal smooth solution on $[0,T)$ of
+\begin{equation}\label{eq:string}
+ u_{tt}+\left(1+\int_0^\pi |u_x(t,x)|^2\,dx\right)Au=0,
+ \qquad u(t,0)=u(t,\pi)=0,\qquad (u,u_t)|_{t=0}=(u_0,u_1).
+\end{equation}
+The solution is jointly smooth up to the spatial boundary and the
+initial time. It conserves the doubled energy $\HH$. In
+$H^1_0\times L^2$ it has a weak limit $(u_*,v_*)$ with smooth
+representatives and no strongly convergent subsequence as $t\uparrow T$.
+The construction gives
+\[
+ \HH(u_0,u_1)=2\,002\,000,\qquad
+ \HH(u_0,u_1)-\HH(u_*,v_*)\ge 1\,001\,000 .
+\]
+For $(q,v)=(u(t),u_t(t))$ at each fixed $0\le t<T$, and for $(q,v)=(u_*,v_*)$,
+\begin{equation}\label{eq:radius}
+ 0<\mathfrak r_{\phi_p}(q,v)<\infty .
+\end{equation}
+For every $\sigma>0$ one has, with positive comparison constants,
+\begin{equation}\label{eq:lograte}
+ \log Z_\sigma(t)\asymp (T-t)^{-1/(p-1)}
+ \qquad(t\uparrow T).
+\end{equation}
+\end{theorem}
+In particular, one can fix $p=4$ and use \emph{the same} data and
+solution for every real $s>1$. Indeed $n^{1/s}=o(\phi_p(n))$,
+so for every such $s$ and every $r>0$,
+\begin{equation}\label{eq:gev}
+ \sum_{n\ge1}\exp(2r n^{1/s}) E_n(u_0,u_1)<\infty .
+\end{equation}
+The same summability holds at every preterminal time and at the weak
+trace. In particular the order may be quantified after the data, the
+solution and the terminal time have all been fixed. For $s\ge1$, membership
+at some positive radius has the usual spatial meaning with boundary
+compatibility. Both components have odd $2\pi$-periodic Gevrey
+extensions of order $s$, as proved in Section~\ref{sec:limit}.
+No uniform bound on the weighted sums as $t\uparrow T$ is asserted.
+
+\begin{corollary}\label{cor:threshold}
+For any state in Theorem~\ref{thm:main}, including the weak trace,
+the set of real $q$ for which the $\phi_q$ radius is positive is
+$[p,\infty)$. The set for which it is infinite is $(p,\infty)$.
+Throughout $[0,T)$ even membership at the critical radius is
+independent of time.
+\end{corollary}
+
+Indeed $\phi_q/\phi_p\to0$ if $q>p$, and $\phi_p/\phi_q\to0$ if
+$q<p$. Thus \eqref{eq:radius} gives both assertions about orders.
+The modal comparison in Section~\ref{sec:limit} preserves summability
+for every nonnegative frequency weight between two preterminal times.
+In particular the data realizing the asserted finite positive radii
+for two distinct $p$ must differ.
+
+\subsection{The boundary of global existence}
+
+\paragraph{Local theory.}
+Bernstein \cite{Bernstein} proved local existence for the nonlinear
+string and global existence under exponential decay of the sine
+coefficients. In the modern local theory of Arosio and Panizzi
+\cite[Theorem~2.1]{AP}, the natural data space for the strictly
+hyperbolic problem is $D(A^{3/4})\times D(A^{1/4})$.
+For the law in \eqref{eq:string}, solutions in this class are unique,
+conserve energy and retain higher regularity throughout their
+lifespan. At a finite maximal time the upper limit of $Z_{1/4}$
+is infinite. See also \cite[Theorem~A, in particular (2.3)]{GGalmost}.
+Our estimates give an actual limit for $Z_\sigma$ for every
+$\sigma>0$, including arbitrarily small $\sigma$. We make no
+assertion about continuation in a weaker solution class.
+
+\paragraph{Quasi-analytic weights.}
+Nishihara's global theory \cite{Nishihara} includes weights of
+order $n/\log n$. Ghisi and Gobbino
+\cite[condition (2.1) and Theorem~2.1]{GGqa} obtained a criterion
+without a convexity hypothesis. In the present setting, let
+$\phi$ be continuous, nonnegative and strictly increasing on
+$[0,\infty)$. The two conditions
+\[
+ \int_1^\infty \frac{\phi(y)}{y^2}\,dy=\infty,\qquad
+ \sum_{n\ge1} n\exp(r_0\phi(n))E_n(u_0,u_1)<\infty
+ \quad\text{for some }r_0>0
+\]
+give global existence. Their spectral parameters are the square
+roots of the eigenvalues. The factor $n$ comes from their regularity
+indices $3/4$ and $1/4$. For the weights considered here
+$\log n=o(\phi(n))$, so a reduction of radius absorbs this factor.
+The law $m(S)=1+S$ is locally Lipschitz and has infimum one.
+
+For $\phi_p$ the integral has the same convergence behavior at
+infinity as $\int^\infty dy/(y\log^p y)$. The weight is eventually
+increasing, and we may modify it on a bounded interval when applying
+the criterion. Thus $p=1$ already gives global existence, as does
+the analytic case $p=0$. In contrast, for $\phi(y)=y^{1/s}$ and
+$s>1$ the integral equals $s/(s-1)$. The family in
+Theorem~\ref{thm:main} realizes every $p>1$ on the convergent side.
+For this family, and for the Gevrey scale, we prove the converse
+obstruction directly from the equation in
+Corollary~\ref{cor:dichotomy}. These are existence thresholds
+within two specified scales. Many nonanalytic weights, including
+$\phi_1$, still force global regularity.
+
+\paragraph{Spectral gaps and lifespans.}
+There is a different global theory for data with very small tails
+at selected cutoffs, going back to Manfrin \cite{Manfrin}.
+For example, on the full sine spectrum, the
+condition of Ghisi and Gobbino \cite[Definition~2.2 and Theorem~2.4]{GGgap}
+for a global energy-conserving weak solution reads
+$k^2\exp(k^2)\sum_{n>k}E_n(u_0,u_1)\le1$ for infinitely many $k$.
+Spacing the occupied frequencies geometrically does not by itself
+imply this estimate. In fact our lower bounds on successive
+frequency bands exclude such tails, as explained in
+Section~\ref{sec:limit}. Another question concerns how long a
+local solution can be guaranteed to exist from a given Gevrey norm.
+Matsuyama and Neyt \cite[Theorem~1.1]{MN} give such a lower bound
+for the Cauchy problem on Euclidean space. Our necessary estimates
+concern the approach to a finite singular time on the string.
+
+\subsection{Energy transfer and the choice of waiting times}
+
+\paragraph{Finite-dimensional motion.}
+Each sine coefficient solves the homogeneous equation
+\[
+ q_n''+n^2 c(t)q_n=0,\qquad
+ c(t)=1+\sum_{k\ge1} k^2q_k(t)^2 .
+\]
+Thus an absent mode stays absent. Finite spectral support is
+invariant, and the energy bound makes the corresponding motions
+global. An unforced transfer to arbitrarily high frequencies must
+amplify modes already present in the initial state.
+
+In a two-mode restriction, Cazenave and Weissler
+\cite[Theorem~1.1]{CW} found instability of certain high-energy
+simple modes. Ghisi and Gobbino \cite[Theorem~1.1]{GGstable}
+proved stability at sufficiently low energy for a fixed pair
+of frequencies under hypotheses satisfied by the classical law.
+Baldi, Giuliani, Guardia and Haus \cite[Theorem~1.1 and Remark~1.2]{BGGH}
+constructed solutions on tori whose norm oscillations can be timed
+by an integer sequence over a long finite interval. Their solutions
+occupy four Fourier radii. Transfer through infinitely many
+different radii in finite time requires separate estimates that
+remain uniform as the number of transfers increases.
+
+\paragraph{From a connection to a forced cascade.}
+Ghisi and Gobbino \cite[Definition~2.1 and Theorem~2.3]{GGroad}
+showed how a two-mode heteroclinic connection leads to blow-up
+with an external force on a spectrum containing frequencies
+$\lambda^j$, $\lambda>1$. The corresponding eigenvalues are
+$\lambda^{2j}$. They truncate the connecting tails and use the
+force to join successive passages. The initial data occupy a
+single mode. Their force is continuous in time with values in
+each spatial Gevrey class of order $s>1$ at every radius. The
+separate assertion about time differentiability depends on the
+smoothness of the constitutive law. The conclusion in their
+equation~(2.7) is an infinite upper limit.
+
+The duration of a passage in \cite[Remarks~2.4--2.5 and \S3]{GGroad}
+is particularly relevant here. A time of order $(j+1)^{-2}$ permits
+an exponential saving on the scale $\lambda^j/(j+1)^2$ in the force.
+In \cite[Theorem~1.1, Corollary~8.1 and Remark~8.2]{GGbill}
+the same authors construct a smooth strictly positive law and a
+transverse connection, and apply the forced construction. The
+operator there is chosen to realize the geometric frequencies.
+In the present problem the law and all the available frequencies
+are fixed. The exponential estimate has to hold for the initial
+tails of a single autonomous solution.
+
+\paragraph{The unforced string.}
+The input from Xu \cite[Propositions~2 and~3, \S3]{Xu} consists
+of the certified periodic motions, the transverse connections
+for a change of one frequency at a time, and the method of
+matching finite chains on the integer spectrum. We use version~1 and the corresponding Lean revision
+identified in the bibliography. The growth law in \cite[Theorem~1 and the
+estimate following it]{Xu} gives
+\[
+ M(T-h)\asymp h^{-1}\log^2(1/h),\qquad M^2=Z_{1/2}.
+\]
+By Theorem~\ref{thm:gevrey-necessary} below, positive radius at
+any fixed Gevrey order $s>1$ would instead require
+$\limsup_{h\downarrow0}h^{s/(s-1)}M(T-h)>0$. Thus the rate
+of that solution rules out its use here. An upper bound on its
+initial tail alone would leave this point undecided.
+
+\paragraph{Design of the new cascade.}
+In generation $j$ the active frequencies have size $Ra^j$,
+where $a>1$ and $R$ is a large integer. A return takes time
+comparable to $(Ra^j)^{-1}$. Hyperbolicity converts a wait of
+$H_j$ returns into exponential smallness on the scale $H_j$.
+To obtain the weight $\phi_p$ we choose
+\[
+ H_j=\left\lceil J^2 a^j\left(\frac{L}{L+j}\right)^p\right\rceil .
+\]
+For fixed $J,L,R$ this is comparable to $\phi_p(Ra^j)$ at high
+frequency. The remaining physical time is comparable to
+$(L+j)^{1-p}$, while $\log Z_\sigma$ is comparable to $j$.
+These relations explain the rate in \eqref{eq:lograte}. The
+principal difficulty is to justify the transfer bounds over
+these long waits.
+
+Sections~\ref{sec:geometry}--\ref{sec:matching} keep the energy
+surface and reference sections fixed. We first solve a continuous
+finite problem for arbitrary admissible integer counts, using
+radial bounds on the passive variables and a lower cutoff on
+the boundary projections. At these fixed points the active
+recurrences are exact. Section~\ref{sec:stationary} uses their
+hyperbolicity to bound the total variation of the return states
+during each long stay.
+
+Two estimates depend on this variation bound. For a much slower
+passive mode, the arithmetic mean of the actual stiffness on
+one return gives a comparison with error quadratic in the
+frequency ratio. The variation of these means controls the
+cost of changing the energy norm between returns. For comparable
+frequencies the varying spectral bases allow us to add the
+actual elliptic angles and multiply the actual hyperbolic
+expansion factors. Sections~\ref{sec:far} and~\ref{sec:bands}
+give estimates for partial passages in both time directions.
+
+Finally, an integer count selected from a trial trajectory could
+depend discontinuously on that trajectory. Section~\ref{sec:causal}
+compares arbitrary finite solutions with the same earlier counts.
+The comparison yields a chronological choice valid for every
+later truncation and every fixed point. All auxiliary bounds then
+become inactive. Section~\ref{sec:limit} passes to one infinite
+wave, including the terminal profile. Section~\ref{sec:gevrey-necessary}
+derives independent necessary growth estimates. Section~\ref{sec:formal}
+gives a second construction with a power rate at Gevrey order
+three and identifies the statements verified in Lean.

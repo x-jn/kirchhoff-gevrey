@@ -1,0 +1,245 @@
+\section{The finite chain and the clock}\label{sec:geometry}
+Use variables $x_i=\omega_i w_i$, $v_i=\dot w_i$ and $Z_i=(x_i,v_i)$
+for a finite set of positive frequencies. Write $M_b(s)=bs+s^2/2$.
+In a time unit with scaled frequencies $\rho_i$, the equations and
+energy surface are
+\begin{equation}\label{eq:modal}
+ x_i'=\rho_i v_i,\qquad v_i'=-\rho_i c x_i,\qquad
+ c=\beta+\sum_i x_i^2,\qquad
+ \sum_i v_i^2+M_\beta\Big(\sum_i x_i^2\Big)=E .
+\end{equation}
+The prime refers to scaled time. Take $f=1$, $g=18/5$,
+$\beta=1/2000$ and $E=1001/2000$. Constant rescaling to
+\eqref{eq:string} will be made after passage to the limit.
+
+\subsection{Sections, cuts and parameters}
+Use \cite[Proposition 3]{Xu} for one sufficiently small $\nu_0>0$
+with $a=1+\nu_0^2<g/f$. The four edges have successive periodic ends
+\[
+ L_f(f,g),\quad Q_f(af,g),\quad L_g(af,g),\quad
+ Q_g(af,ag),\quad L_f(af,ag) .
+\]
+The first and third edges replace one label each and are called
+switches. Their active subsystem consists of the union of the end
+supports, hence three modes. The other two edges are planar, with
+two active modes. At both ends of each edge the periodic orbit is
+hyperbolic on the fixed-energy section in that active subsystem.
+The connections are transverse there. Each supported oscillator
+is nontrivial. The last orbit agrees with the first after frequency
+dilation, signs and a choice of phase.
+
+Use labels $i=(l,d)$ with $l\ge0$ and $d=F,G$, also written $F_l,G_l$.
+Their ideal frequencies are
+\[
+ \Omega_{l,F}=a^l f b_{l,F},\qquad \Omega_{l,G}=a^l g b_{l,G}.
+\]
+The factors $b_{l,d}$ range in a small common closed interval about
+one. Number the marks by $m\ge0$ and write $j(m)=\lfloor m/4\rfloor$.
+Edge $m$ goes from mark $m$ to mark $m+1$. In generation $j$ the first
+switch introduces $F_{j+1}$ and removes $F_j$, with $G_j$ present.
+The second introduces $G_{j+1}$ and removes $G_j$, with $F_{j+1}$
+present. Use $\Omega_i/a^j$ on edges of generation $j$. At a
+new generation the left and right time units differ by $a$.
+Multiplying all frequencies by the same number divides the period
+by that number and preserves the section map in $(x,v)$ coordinates.
+
+Mark $x_F=0,\ v_F>0$ on the supported orbit, using the active $F$
+oscillator at that end. Such crossings follow by oscillation of a
+nontrivial solution with a positive lower bound on the coefficient.
+Choose the lifts and the common full returns as in
+\cite[Section 3.1]{Xu}. An introduced pair can be reflected on the
+introduction edge and thereafter, since it vanishes at the source
+orbit. This permits the positive $F$ crossing at the generation
+seam. The remaining $G$ reflection commutes with the flow and
+conjugates the internal derivative by $\pm I$. Fix the lifts
+successively on the infinite chain. At the section the marked $F$
+pair is omitted, with velocity reconstructed by the positive
+square root in the energy. The supported $G$ pair is internal.
+On a switch the other stored active pair is external, the new pair
+at the source and the old pair at the target. Planar edges have no
+external coordinate.
+
+The parameter box now used concerns only frequencies. Keep
+$(\beta,E)$ fixed, including during the finite matching.
+The marked pair continues in the two frequencies by hyperbolicity.
+On an intermediate section a cut of a transverse connection
+persists by the implicit function theorem, applied to the stable
+and unstable manifolds. Fix the common marked orbit, phase and period
+as functions of its two supporting frequencies. Choose the connection
+and cuts using only the active frequencies of that edge. Make these
+choices for all the finitely many sign lifts before excluding passive
+frequencies. We use smooth dependence of the local
+invariant manifolds of a hyperbolic fixed point and of its inverse.
+Near the two ends choose cuts on the respective end sections,
+separated by one central flight. On the tails use returns near a
+full period of the associated marked orbit. An intermediate crossing
+is allowed. A return always refers to the crossing in a specified
+window. Taking the frequency box small and compact gives uniform
+positive lower and upper duration bounds, and a positive lower bound
+for the velocity at every selected crossing. Indeed these bounds
+hold on the compact family of marked orbits and on every fixed
+finite portion of an edge. On the tails they follow by convergence
+to the marked orbits. Transversality of the crossing yields uniform
+bounds for derivatives of the stopped maps in a neighborhood of
+each of the sections. At a common mark the two incident sections
+have the same internal derivative, since the supported return maps
+are identical after changing time units.
+
+Denote the reference stored active vector at an edge node $s$ by
+$a_s^0$ and the internal marked pair at the corresponding end by
+$M_m^0$. The depth $d_s$ is the number of returns between $s$ and
+its cut on that side, zero on either cut. Depth decreases along an
+outgoing half and increases along an incoming half. For some
+$\mu>0$, uniformly on this frequency box,
+\begin{equation}\label{eq:profile}
+ |a_s^0-(M_m^0,0)|\le C\ee^{-\mu d_s},
+\end{equation}
+omitting the external entry on planar edges. This follows by
+contraction on local stable manifolds in forward time and on local
+unstable manifolds in reverse time. In a suitable norm each
+contraction constant can be taken uniformly less than one after
+restriction to a neighborhood of the nominal system. The finitely
+many remaining steps only affect $C$. The difference between the
+return duration and the limiting period has the same bound.
+
+At a mark on a switch the derivative splits into the internal
+derivative and the external oscillator transfer. Both cross terms
+vanish because the external pair is zero on the periodic orbit
+and its contribution to the stiffness and the energy is quadratic.
+Each block has determinant one, by Hamiltonian section invariance
+for the supporting pair and the oscillator equation for the other.
+Each has one stable and one unstable line, uniformly separated.
+Decrease $\mu$ if needed so that all stable multipliers in these
+sections have modulus at most $\ee^{-\mu}$ and all unstable ones
+have modulus at least $\ee^\mu$.
+
+
+\subsection{Durations and small parameters}
+Fix $p>1$. Choose $L>0$ so large that $b_*=a(L/(L+1))^p>1$. Set
+\begin{equation}\label{eq:clock}
+ w_j=\left(\frac{L}{L+j}\right)^p,\qquad
+ H_j=\left\lceil J^2 a^j w_j\right\rceil,\qquad
+ \delta_j=\eps a^{-j},\qquad R_l=e^{-r_* H_l}.
+\end{equation}
+Here $J\ge1$ is an integer. Use the constants
+\[
+ \eps=\ee^{-J},\qquad \alpha=\mu/8,\qquad
+ A_*=2a,\qquad r_*=\alpha/(8a),\qquad \xi=r_*/4.
+\]
+The width of the active trial set will be $\eps$ for all generations.
+The smaller quantity $\delta_j$ measures the variation that can be
+allowed on one return in generation $j$. We have
+\begin{equation}\label{eq:clockest}
+\begin{gathered}
+ J^2 b_*^j\le J^2 a^j w_j\le H_j\le 2J^2 a^j w_j,\qquad
+ H_j\le H_{j+1}\le A_*H_j,\\
+ \sum_j H_j a^{-j}\le C J^2,\qquad \sup_j H_j\delta_j=o(1).
+\end{gathered}
+\end{equation}
+The ratio of consecutive unrounded quantities is at least $b_*$.
+In particular $b_*^l\ge1+(b_*-1)l$ gives, for fixed $c>0$, $q\ge0$
+and integer $k_0\ge0$,
+\begin{equation}\label{eq:tail}
+ \sum_{l\ge0}a^{ql}e^{-c H_l}=O(e^{-cJ^2}),\qquad
+ \sum_{l\ge\max(0,j-k_0)}a^{ql}e^{-cH_l}=o(\delta_j).
+\end{equation}
+For the second estimate use $a^j\le a^{k_0+l}$ in that range.
+Polynomial factors in $H_l$ can be absorbed by decreasing $c$.
+All small $o$ estimates are uniform as $J\to\infty$ over the finite
+length, nodes, labels and allowed waits. Constants with subscript
+$K$ may also depend on the specific periodic factors selected below.
+
+Choose the band width $K\ge1$ by the far estimates in
+Section~\ref{sec:far}, using only the compact box, the fixed
+clock constants and the margins above. Then select frequency
+factors, and only afterwards take $J$ large and the integer scale
+$R\ge \ee^{4J}$. Throughout use
+\[
+ H_{j(m)}\le n_m\le H_{j(m)}+M_K,\qquad M_K=2(2K+1),
+\]
+with integer $n_m$. The middle $C_m$ has $n_m$ returns to the
+following cut and $n_m$ from the preceding cut, omitting the missing
+halves at either global end. Thus each edge consists of an outgoing
+half, one flight and an incoming half. The finite problem uses the
+first $4N$ edges and all labels $0\le l\le N$. As $J^2\ge M_K$,
+each generation has between $H_j$ and $C H_j$ steps with $C$
+independent of $K$. At a switch endpoint for a label $l$ we have
+$n_m\ge H_l/A_*$. In particular
+\begin{equation}\label{eq:reserve}
+ e^{-\alpha n_m/2}\le e^{-\alpha H_l/(2A_*)},\qquad
+ e^{-(\mu-\alpha)n_m}=o(\delta_j)
+\end{equation}
+on either incident edge of generation $j$.
+
+\subsection{Passive intervals and generic factors}\label{sec:generic}
+On an edge all labels outside its active union are passive. A label
+has at most two passive intervals, one before introduction and one
+after removal. In each take the band of edges with $|j-l|\le K$.
+Orient it from the outer end toward the switch. With
+$m_-=4\max(0,l-K)$ and $m_+=4\min(N,l+K+1)$ the chronological
+edge lists, excluding the right endpoint, are
+\[
+\begin{array}{ccc}
+\toprule
+ &\text{past band }(l>0)&\text{future band }(l<N)\\
+\midrule
+ F_l &[m_-,4l-4)&[4l+1,m_+)\\
+ G_l &[m_-,4l-2)&[4l+3,m_+)\\
+\bottomrule
+\end{array}
+\]
+The future band is traversed backwards. Each nonempty band ends
+in a hyperbolic half in its direction of travel, by the external
+block of the switch. Denote the unit expanding line vector in
+that direction by $e$ for the ideal frequencies. Use the same switch convention
+for an empty band, in particular the forward unstable line at the source for $F_1$. Outside the band call the interval far.
+
+We recall why the exclusions of \cite[Section 3.2]{Xu} can be made
+before any timing choices. Increase $K$ so frequencies more than
+$K$ generations apart differ by a factor greater than two throughout
+the box. Choose the factors periodically in $l$ with period
+$P_b>2K+6$, independently for the two letters and all residues.
+A passive label in a band has its own free factor when the active
+frequencies of one edge there are fixed. Indeed the active
+generations are $j,j+1$ and an equal residue with the same letter
+would be the same label. Coincidences of distinct comparable labels
+involve finitely many types modulo $P_b$ and are excluded. This gives
+uniform relative separation for the chosen array.
+
+A passive oscillator satisfies
+$Z'=\rho\osc(c) Z$, where
+$\osc(c)=\left(\begin{smallmatrix}0&1\\-c&0\end{smallmatrix}\right)$.
+The transfer has determinant one. At a nominal period of length
+$\tau$ its trace is analytic in $\rho$ and equals
+$2-\rho^2\tau\int_0^\tau c(t)\,dt+O(\rho^4)$ by iteration of the
+integral equation. Exclude every trace $2\cos(\pi u)$ for
+$u\in\mathbb Q$. Each level has a discrete exceptional set.
+If both ends of a passive edge are hyperbolic, exclude a nonzero
+solution decaying at both ends of the entire connection. For distinct
+positive frequencies such decaying solutions of $-x''=\rho^2 c x$
+are orthogonal in $L^2(\R,c\,dt)$ by integration by parts. They and
+their derivatives decay exponentially by the tail dichotomy
+in Section~\ref{sec:bands}. Separability gives at most countably many
+exceptional frequencies. The condition is measurable. Take a unit
+vector at a cut, require its transports to the $h$-th returns towards
+both ends to be bounded by $m e^{-h/m}$ for all $h\ge0$, then project
+out the compact unit circle and take the union over integers $m\ge1$.
+Each projected set is relatively closed by finite-time continuity.
+Intersect with the open conditions on the limiting blocks.
+Fubini removes a null set of factor choices. This works for both
+sign lifts. Fix the factors once. Up to time units and reflections,
+all nominal edge and band types now form a finite list.
+
+Round $\omega_i=\lfloor R\Omega_i+1/2\rfloor$.
+For $J$ large the integers are distinct and positive by separation
+and the uniform lower bound on $\Omega_i$. On generation $j$ use
+time $\tau=Ra^j t$ and
+\begin{equation}\label{eq:round}
+ \rho_i=\omega_i/(Ra^j)\asymp a^{l-j},\qquad
+ |\rho_i-a^{-j}\Omega_i|\le (2Ra^j)^{-1}=o(\delta_j).
+\end{equation}
+The constants in comparability can be fixed on the original box.
+One may take $R=\lceil\ee^{4J}\rceil$. Only the finitely many
+comparisons at comparable frequencies per period are needed for
+relative separation. Thus the lower bound on $J$ for this rounding
+is independent of the cutoff.

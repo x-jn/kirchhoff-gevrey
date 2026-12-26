@@ -1,0 +1,261 @@
+\section{A finite matching problem for arbitrary counts}\label{sec:matching}
+
+\subsection{A uniform linear inverse}
+
+On each edge use the nominal derivatives $A_s$ from
+\eqref{eq:localresidual}, including the derivative across the change of
+chart on the flight. At a shared middle retain two copies of the
+internal pair in the linear problem. For an unknown active correction
+$w_s$ prescribe
+\begin{equation}\label{eq:linear}
+ w_{s+1}-A_s w_s=\psi_s
+\end{equation}
+at each step and prescribe the difference of the two internal
+corrections at each join. Prescribe one scalar at each global end,
+the component of the internal correction perpendicular to the
+initial unstable line or the final stable line, respectively.
+At each end of a switch prescribe the component of the external
+correction perpendicular to a given line close to $\R e$ of
+Section~\ref{sec:generic}. This nominal line is forward unstable at
+the source and forward stable at the target. All components
+perpendicular to a line are taken against a unit normal.
+
+\begin{lemma}\label{lem:inverse}
+There are $n_{\rm inv}$, $\chi_0>0$ and $C$ with the following property.
+Take any nonempty finite prefix of edges, with all half lengths
+at least $n_{\rm inv}$ and all external lines within angle $\chi_0$ of their
+nominal lines. The linear problem has a unique solution satisfying,
+separately for $\lambda=\alpha$ and $\lambda=0$,
+\[
+ \max_s |w_s|_{s,\lambda}\le C\,\|\text{data}\|_\lambda .
+\]
+The data norm is the maximum of $|\psi_s|_{s+1,\lambda}$, the lengths of
+the join differences, the absolute internal end components and
+the absolute external end components multiplied by $\ee^{\lambda d_s}$
+at their respective ends. The last incoming half may end at any
+depth at least $n_{\rm inv}$, with the same final conditions at that node.
+\end{lemma}
+
+The constants of this lemma may depend on the chosen frequency array
+and on $K$. The arc estimates used to choose $K$ are independent of
+this inverse bound.
+
+\begin{proof}
+We give the argument of \cite[Section 3.3]{Xu} for these two norms.
+On $M$ edges with $S$ switches the recurrences leave $2M+2S$ initial
+scalars free, since both charts of a switch have dimension four.
+The joins give $2(M-1)$ equations, the global ends two and the switches
+$2S$. Thus it suffices to prove the estimate.
+
+If there were no such constants, we could take minimum half length
+tending to infinity, maximum angular error tending to zero and
+corrections of norm one with data tending to zero. We pass to one
+fixed $\lambda$. At a maximizing node take a local limit of the
+weighted coordinates, multiplying the external pairs by
+$\ee^{\lambda d_s}$ and leaving the internal pairs unchanged.
+This uses diagonal extraction on windows of each fixed number of
+steps about the node. There are only finitely many nominal types.
+We may assume the distances to cuts and to middles either stay
+fixed or tend to infinity, counting global ends as middles.
+The limit has norm one at the chosen node.
+
+At bounded distance from a cut, undo the external weights at every
+fixed index. The resulting limit is still bounded, is nonzero at the
+chosen node and solves the full variational recurrence along the
+connection, including its flight. To see why this is impossible, on
+the forward tail write that recurrence in eigenvector coordinates as
+$z_{r+1}=(D+E_r)z_r$ with stable and unstable blocks satisfying
+$\|D_s\|,\|D_u^{-1}\|\le q<1$ in a maximum norm. Start sufficiently
+late that $\sup_{r\ge0}\|E_r\|<1-q$. This is possible by smoothness
+and \eqref{eq:profile}. A bounded solution with zero stable component
+at $r=0$ satisfies
+\[
+ z^s_r=\sum_{k=0}^{r-1} D_s^{r-1-k}(E_kz_k)^s,\qquad
+ z^u_r=-\sum_{k=r}^\infty D_u^{r-1-k}(E_kz_k)^u .
+\]
+The second formula follows by iterating back from a bounded terminal
+value. Taking suprema gives $z=0$. Thus the space of bounded
+variations has dimension at most that of the stable block. The
+tangent space of the local stable manifold supplies this dimension
+of bounded variations, by contraction on that manifold. The inverse
+return gives the corresponding assertion on the backward tail.
+Transport to a common section is invertible by the transverse
+crossings. The two tangent spaces have complementary dimensions
+and intersect trivially by transversality of the connection.
+
+At distances tending to infinity from the cuts the conjugated
+derivatives tend to block diagonal matrices on each half. Indeed
+both cross derivatives vanish at the mark and are $O(\ee^{-\mu d_s})$
+at the profile by smoothness. Conjugation multiplies the internal
+to external block by $\ee^{\lambda d_{s+1}}$ and the reverse block
+by $\ee^{-\lambda d_s}$. Both therefore vanish in the limit for
+either $\lambda$. The external diagonal block acquires a factor
+$\ee^{-\lambda}$ on an outgoing half and $\ee^\lambda$ on an
+incoming half. These factors preserve hyperbolicity and both lines
+by the multiplier bounds of Section~\ref{sec:geometry}. Far from
+the middles as well, the limit would be a bounded two-sided orbit
+of a constant hyperbolic matrix, hence zero.
+
+At bounded distance from a shared middle the two internal limits
+agree at the join. Their period derivatives coincide, also at a
+change of time units. They give a bounded two-sided orbit and
+vanish. At the first end the internal limit belongs to the unstable
+line and is bounded forward, and at the last end it belongs to the
+stable line and is bounded backward. Each is zero. Every external
+half-line has one of these same two conditions, since its weighted
+projection datum and angular error tend to zero. These cases exhaust
+the possible locations of a maximizing node, proving the estimate.
+\end{proof}
+
+\subsection{Return matrices and continuous boundary lines}
+
+Fix $N\ge1$ and any allowed counts. Use all the arcs of a trial in
+\eqref{eq:trialbox}. On a return of a passive band at mark $m$ let
+$T_{i,s}$ be the actual transfer, $T_{i,s}^0$ the nominal transfer
+at the same step of the connection and $U_{i,m}$ the nominal period
+matrix at the mark. All three are in forward time. The matrix
+$U_{i,m}$ is common to both sides of the mark when both are present.
+A change of generation rescales the passive frequency and the period
+by reciprocal factors. Suppress the indices on the right and set
+\begin{equation}\label{eq:matchW}
+ W_{i,s}=
+ \begin{cases}
+  T(T^0)^{-1}U &\text{on an incoming half},\\
+  U(T^0)^{-1}T &\text{on an outgoing half}.
+ \end{cases}
+\end{equation}
+These formulas use a single rule when returns are indexed from
+the cut toward the middle. In that direction multiply the actual
+transfer by the inverse nominal transfer on the right, then by the
+limiting period matrix on the right. On an outgoing half this
+gives $T^{-1}T^0 U^{-1}$. Inverting to recover forward time gives
+the second expression in \eqref{eq:matchW}. Inversion preserves the
+trace of a determinant-one matrix.
+
+All $W_{i,s}$ have determinant one and
+$\|W_{i,s}-U_{i,m}\|\le C_K\eps$ by \eqref{eq:returncompare} and
+boundedness of the nominal transfers and their inverses. There are
+only finitely many limiting matrices up to the choices already fixed.
+By Section~\ref{sec:generic}, for $J$ large each $W_{i,s}$ stays on
+the same side of both trace thresholds $\pm2$ as $U_{i,m}$,
+uniformly on the whole trial set. On the elliptic neighborhoods set
+\[
+ \theta_{i,m}(W)=\arccos\big(\op{tr}(W)/2\big)\in(0,\pi),
+ \qquad g_{i,m}(W)=1,\qquad
+ \theta_{i,m}^0=\theta_{i,m}(U_{i,m}).
+\]
+Writing $\rot(t)$ for counterclockwise rotation through $t$, the
+matrix of $W$ is $\rot(\theta)$ in the basis
+$v,(W-\cos\theta\,I)v/\sin\theta$ for any fixed $v\ne0$, by the
+characteristic equation. On the hyperbolic neighborhoods put
+\[
+ g_{i,m}(W)=\tfrac12\left(|\op{tr}(W)|
+                      +\sqrt{\op{tr}(W)^2-4}\right).
+\]
+This is the absolute expanding multiplier. All these functions have
+uniformly bounded derivatives on smaller closed neighborhoods
+containing the trials.
+
+Orient each band toward its switch. A step uses its actual transfer
+in this direction, namely the inverse transfer for backward travel.
+Its positive divisor is $g_{i,m}(W_{i,s})$ in either direction for
+a return, and one for a flight. For a prefix ending at $r$ let
+$P_r^{\rm tr}$ be its ordered transfer and $D_r$ the product of its
+divisors. Put $Q_r=P_r^{\rm tr}/D_r$, writing $D,Q$ for the full
+band. The empty product has $D=1$, $Q=I$. In particular $1\le D_r\le D$.
+
+Take any fixed $0<b_0<1/2$, to be specified in
+Section~\ref{sec:bands} before the final choice of $J$. For the
+nominal unit vector $e$ at this switch end put
+\begin{equation}\label{eq:clip}
+ \zeta=\frac{Q^\mt e}{\max\{b_0^2,|Q^\mt e|^2\}},\qquad
+ h=e+(I-ee^\mt)Q\zeta,\qquad
+ h_\chi=e+\frac{\chi(h-e)}{\max\{\chi,|h-e|\}} .
+\end{equation}
+Here $0<\chi<\chi_0$ is fixed. We have $|\zeta|\le b_0^{-1}$,
+$e^\mt h=e^\mt h_\chi=1$ and $|h_\chi-e|\le\chi$. Thus the angle
+between $\R h_\chi$ and $\R e$ is at most $\arctan\chi$, as needed
+for Lemma~\ref{lem:inverse}. On an empty band $h_\chi=h=e$.
+These formulas are continuous for arbitrary $Q$ and Lipschitz on
+bounded sets for fixed $\chi,b_0$. If $|Q^\mt e|\ge b_0$ then
+$e^\mt Q\zeta=1$, so $Q\zeta=h$.
+
+\subsection{The finite fixed point}
+
+Apply Lemma~\ref{lem:inverse} with $\lambda=\alpha$ and $\psi_s=r_s$
+from \eqref{eq:localresidual}. Choose the join data to make
+$a_s^0+w_s$ agree internally across every shared middle. Prescribe
+zero perpendicular components of the internal \emph{corrections}
+at the two global ends. At a switch end choose the external datum
+to put the \emph{full} external pair of $a_s^0+w_s$ on $\R h_\chi$,
+using the continuous normal $\rot(\pi/2)h_\chi/|h_\chi|$.
+The join data have size at most $C\ee^{-\mu n_m}$ by
+\eqref{eq:profile}. The weighted external data have size at most
+$C\ee^{-(\mu-\alpha)n_m}$, since they cancel the projected nominal
+external pair. These bounds are $o(\eps^2)$ since $n_m\ge J^2$.
+The recurrence data are $O(\eps^2)$ in receiving norms. Hence
+$\max_s |w_s|_{s,\alpha}\le C\eps^2$, so the new active entries
+$z'_{s,\rm act}=a_s^0+w_s$ satisfy their tube constraints for
+large $J$. At every external endpoint for label $i=(l,d)$ we have
+\begin{equation}\label{eq:endpoint}
+ Z_*=\lambda_* h_\chi,\qquad \lambda_*=e^\mt Z_*,\qquad
+ |Z_*|\le C\ee^{-\alpha n_m}
+     \le C\ee^{-\alpha H_l/A_*}=o(1)R_l .
+\end{equation}
+Here we used \eqref{eq:reserve} and $r_*<\alpha/A_*$. Keep
+$Z_*$ at the switch, including its copy on the passive side.
+
+For every other node of the band use the provisional value
+\begin{equation}\label{eq:fill}
+ \widehat Z_r=\lambda_*(D_r/D)Q_r\zeta .
+\end{equation}
+This is the actual transport of $\lambda_*\zeta/D$ from the outer
+node. At the inner endpoint its continuation would give
+$\lambda_* Q\zeta$. In the far part of the same passive interval
+extend the provisional values outwards from the outer node by the
+ordinary transfers, using inverses as necessary. If the band is
+empty start this extension directly at $Z_*$. Consequently all
+passive steps except possibly the one adjacent to $Z_*$ obey the
+ordinary transfer equation for these provisional values. This
+description also covers an interval consisting of the endpoint alone.
+
+On each passive interval of each label take the maximum $B$ of
+$|\widehat Z_r|$ over all its nodes except the switch endpoint,
+including both band and far portions, with empty maximum zero.
+For all those nodes simultaneously set
+\[
+ Z'_r=\frac{R_l}{\max\{R_l,B\}}\widehat Z_r .
+\]
+The two passive intervals of the same label use separate factors.
+Shared copies of a node carry the same pair, since they are assigned
+at the same chronological position in the same interval, or are
+both assigned the endpoint value. The active joins were imposed in
+the linear problem. Thus all identifications hold and the passive
+bounds follow from this formula and \eqref{eq:endpoint}.
+By linearity the common factor preserves every transfer equation
+away from the endpoint.
+
+In particular, if $l<j$ on an edge of generation $j$, the label
+was removed no later than edge $4l+2$, while the current edge has index
+at least $4l+4$. Neither node of any of its steps is the removal
+endpoint. Hence the new entries obey $Z'_{s+1}=T_{i,s} Z'_s$ on all
+such steps. Integrating the oscillator equation on the trial arc
+from $|Z'_s|\le R_l$ gives
+$|Z'_{s+1}-Z'_s|\le C_{\rm slow}\rho_i R_l$ by the choice in
+Section~\ref{sec:local}. This proves the last trial constraint.
+
+We have a continuous self-map of \eqref{eq:trialbox}. Indeed the
+arcs and all finite products vary continuously, the linear system
+has a continuous inverse for the selected normals, and all
+denominators in the two radial factors are positive. No bound on
+a long product is required here. Brouwer's theorem gives a fixed
+point, called a \emph{capped solution}, for every allowed schedule
+and every $N\ge1$. At such a point $w_s=z_{s,\rm act}-a_s^0$,
+and \eqref{eq:linear} with \eqref{eq:localresidual} yields
+\[
+ Y_s=a_{s+1}^0+w_{s+1}=z_{s+1,\rm act}.
+\]
+Thus the stored active recurrence is exact on every step. The only
+possible passive discrepancies are on steps adjacent to the
+corresponding external endpoints. We leave the omitted velocities
+to be matched once those discrepancies have been removed.

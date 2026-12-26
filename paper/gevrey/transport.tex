@@ -1,0 +1,429 @@
+\section{Passive propagation at a capped solution}
+\subsection{The two far regions}\label{sec:far}
+
+\begin{lemma}\label{lem:far}
+Choose $K$ sufficiently large using the compact frequency box and
+the clock constants. After the choice of periodic factors, for all
+sufficiently large $J$ the following holds at every capped solution.
+On any subinterval of either far region of a label of generation $l$,
+the transfer and its inverse have Euclidean operator norm at most
+$C_K\ee^{\xi H_l}$. The interval may start and end inside steps.
+\end{lemma}
+
+\begin{proof}
+Form the product of the oscillator transfers on the actual arcs,
+identifying the physical pair $(x,v)$ by the identity at each seam.
+The estimates are for this linear product, with arbitrary starting
+vector. Write $\rho=\rho_i$ in the time unit of generation $j$.
+In particular $\rho\asymp a^{l-j}$ by \eqref{eq:round}.
+
+\paragraph{Far past.}
+Here $j<l-K$. On one arc use
+\[
+ D=c^{-1/2}v^2+c^{1/2}x^2,\qquad
+ B=\frac{c'}{2c^{3/2}},\qquad
+ \wt D=D+\rho^{-1}B x v .
+\]
+Since $(xv)'=\rho(v^2-cx^2)$ and $D'=-B(v^2-cx^2)$, we have
+$\wt D'=\rho^{-1}B'xv$. The bounds on $c,c',c''$ in
+Section~\ref{sec:local} and $c\ge\beta$ give
+$\wt D\asymp |Z|^2$ for $\rho$ sufficiently large, as ensured
+by the choice of $K$. Thus $|(\log\wt D)'|\le C/\rho$ for a
+nonzero solution. Across a seam within an edge the change in
+$\log\wt D$ is bounded by $C(|[c]|+\rho^{-1})$, by comparing
+the two quadratic forms on the unit circle. The jump estimate
+\eqref{eq:localjump} applies since the stored active recurrence is
+exact. Return to Euclidean norm at the two ends of every edge
+portion, paying a bounded cost even on a partial edge.
+
+There are four edges and at most $C H_j$ steps per generation.
+An upper bound for the logarithm of the norm in either direction is
+\[
+ C(l+1)+C\sum_{j<l-K}H_j a^{j-l}
+       +C_K\sum_{j<l-K}H_j\delta_j .
+\]
+After division by $H_l$, the first term is $O(J^{-2})$ since
+$(l+1)b_*^{-l}$ is bounded. By monotonicity of $H_j$ the second
+is at most $C a^{-K}$ and the third is at most
+$C_K\sum_j\delta_j=O_K(\eps)$.
+
+\paragraph{Far future.}
+Here $j>l+K$ and $K$ ensures $\rho\le1$. On a complete step $s$
+of duration $\tau$ let $\mbar_s=\tau^{-1}\int_0^\tau c(t)\,dt$.
+We claim
+\begin{equation}\label{eq:average}
+ \big\|T_{i,s}-\exp\big(\rho\tau\osc(\mbar_s)\big)\big\|
+       \le C\rho^2 .
+\end{equation}
+Indeed the integral equation gives $\|T(t)-I\|\le C\rho t$
+throughout the bounded step. Substituting this back gives
+$I+\rho\int_0^\tau\osc(c(t))\,dt+O(\rho^2)$.
+The integral is $\tau\osc(\mbar_s)$ by affinity, and the
+exponential has the same expansion. The inverse satisfies the
+estimate with a negative exponent by the reverse equation.
+The constant is uniform on the original compact box.
+
+The exponential is an isometry for
+$|Z|_{\mbar_s}^2=\mbar_s x^2+v^2$. Thus the true step has norm at
+most $1+C\rho^2$ in this norm. Changing to the next norm costs
+at most $|\Delta\mbar|/(2\beta)$ in logarithm by differentiation
+with respect to the mean. By Lemma~\ref{lem:variation} and its
+consequences in Section~\ref{sec:stationary} the means have total
+variation at most $C_K$ on a generation. This includes the bounded
+number of changes between halves, flights and edges. A partial
+step costs at most $C\rho$ in logarithm by direct integration.
+Including the end comparisons with Euclidean norm gives the bound
+$C_K+C\rho^2H_j$ on any portion of this generation. Direct
+integration throughout gives $C\rho H_j$. Hence either direction
+costs at most
+\[
+ C_K\min\{1,\rho H_j\}+C\rho^2 H_j
+\]
+in logarithm. In particular the constant on the quadratic term
+uses only the original bounds on arcs, frequencies and step counts.
+
+Write $\rho_j=\omega_i/(Ra^j)$ for the frequency in each time unit.
+By \eqref{eq:clockest} and monotonicity of $w_j$,
+\[
+ \frac1{H_l}\sum_{j>l+K}\rho_j^2 H_j
+ \le C\sum_{j>l+K}a^{l-j}\frac{w_j}{w_l}\le C a^{-K}.
+\]
+Fix $1/p<\vartheta<1$. From $\min\{1,x\}\le x^\vartheta$
+and $\rho_j H_j\le C J^2 a^l w_j$ we get
+\begin{equation}\label{eq:farsum}
+ \frac1{H_l}\sum_{j>l+K}\min\{1,\rho_j H_j\}
+ \le C J^{-2(1-\vartheta)}
+       \frac{a^{-(1-\vartheta)l}}{w_l}
+       \sum_{j\ge0}w_j^\vartheta=o(1).
+\end{equation}
+Indeed the quotient involving $l$ is bounded and $p\vartheta>1$.
+All these sums dominate the corresponding partial sums, uniformly
+also for small $l$. Choose $K$ so the bounds $C a^{-K}$ in the two
+regions are less than $\xi/2$, then absorb the remaining costs
+by increasing $J$ after the periodic factors have been fixed.
+\end{proof}
+
+\subsection{Products inside a band}\label{sec:bands}
+Use chronological products, with the earliest factor on the right.
+Reverse travel on a subinterval with transfer $P$ and divisor $D$
+uses $\op{adj}(P/D)=P^{-1}/D$, since $\det P=1$. In dimension two
+adjugation is linear, reverses products and preserves Euclidean
+operator norm, as is seen by conjugating the transpose by a quarter
+turn. Thus the following bounds apply in both orientations.
+
+\paragraph{A uniform product estimate.}
+Fix one half at a mark $m$ and a passive band label $i$. Abbreviate
+$U=U_{i,m}$, $T_s=T_{i,s}$, $T_s^0=T_{i,s}^0$, $W_s=W_{i,s}$.
+We have
+\begin{equation}\label{eq:bandcompare}
+ \|W_s-U\|\le C_K\eps,\qquad
+ \|T_s-W_s\|\le C_K\ee^{-\mu d_s}.
+\end{equation}
+The first bound follows from \eqref{eq:returncompare} and
+\eqref{eq:matchW}. For the second,
+$\|T_s^0-U\|\le C_K\ee^{-\mu d_s}$ by \eqref{eq:profile}, the
+duration estimate and smooth dependence of the bounded-frequency
+oscillator transfer. Use either multiplication order in
+\eqref{eq:matchW} and the bounded one-step matrices and inverses.
+The error in replacing $T_s$ by $W_s$ thus has a summable bound
+in the depth.
+
+We give the product argument in physical coordinates. At an elliptic
+mark put $\theta(W)=\theta_{i,m}(W)$ and define
+\[
+ \mathcal J(W)=\frac{W-\cos\theta(W)\,I}{\sin\theta(W)},\qquad
+ F_W(t)=\cos t\,I+\sin t\,\mathcal J(W),\quad t\in\R .
+\]
+Cayley--Hamilton gives $\mathcal J(W)^2=-I$,
+$F_W(t)F_W(u)=F_W(t+u)$ and $F_W(\theta(W))=W$.
+The positive angle $\arccos(\op{tr}(W)/2)$ is unchanged by
+inversion, while $\mathcal J(W^{-1})=-\mathcal J(W)$.
+Thus reverse travel acts with angle $-\theta(W)$ in the same
+coordinates. All sums below use the positive angles in forward time.
+
+At a hyperbolic mark let $\sigma$ be the fixed sign of the expanding
+root and $g(W)=g_{i,m}(W)$ its modulus. Define
+\[
+ \Pi(W)=\frac{\sigma W-g(W)^{-1}I}{g(W)-g(W)^{-1}},
+ \qquad F_W(t)=\Pi(W)+t(I-\Pi(W)),\quad 0\le t\le1 .
+\]
+Here $\Pi(W)$ projects onto the expanding line along the contracting
+line. We have $F_W(t)F_W(u)=F_W(tu)$ and
+$F_W(g(W)^{-2})=\sigma W/g(W)$.
+On the chosen neighborhoods $g(W)^{-2}\le q<1$ in this case.
+In both cases $F_W(t)$ is bounded and Lipschitz in $W$ with
+constants independent of $t$ in the indicated domain. This follows
+from the fixed spectral margins and the formulas above.
+
+Let $N_s=T_s$, $t_s=\theta(W_s)$ in the elliptic case and
+$N_s=\sigma T_s/g(W_s)$, $t_s=g(W_s)^{-2}$ in the hyperbolic
+case. Denote the respective operations of addition and
+multiplication by $\star$. For a block $[h,k]$ of returns set
+\[
+ X_{h-1}=I,\qquad X_s=F_{W_s}(t_s\star\cdots\star t_h).
+\]
+For $s>h$ keep $u=t_{s-1}\star\cdots\star t_h$ fixed.
+The composition rule gives
+\[
+ N_s X_{s-1}-X_s =
+ [N_s-F_{W_s}(t_s)] X_{s-1}
+ +F_{W_s}(t_s)[F_{W_{s-1}}(u)-F_{W_s}(u)] .
+\]
+By \eqref{eq:bandcompare},
+\[
+ \|N_s X_{s-1}-X_s\|
+   \le C_K\big(\ee^{-\mu d_s}+\|W_s-W_{s-1}\|\big),
+\]
+omitting the difference at $s=h$.
+
+Recall $h_s=\min(d_s,d_{s+1})$. For an integer depth $D$
+let $B_D$ be the maximum norm of signed products of the $N_s$ over
+all subblocks of $h_s\ge D$ on this half, including the identity.
+Define
+\[
+ E_D=\ee^{-\mu D}+
+ \sum_{\substack{s,s+1\ {\rm on\ this\ half}\\h_s,h_{s+1}\ge D}}
+       \|W_{s+1}-W_s\|.
+\]
+By \eqref{eq:variation} and the resulting variation estimate for $W$,
+$\lim_{D\to\infty}\limsup_{J\to\infty}\sup E_D=0$, where the
+supremum includes all halves, labels in their bands, cutoffs,
+allowed counts and capped solutions. Telescoping the defects above
+with the remaining true products gives, on every such subblock,
+\[
+ \|N_k\cdots N_h-X_k\|\le C_K B_D E_D .
+\]
+The sum of the depth errors is geometric. Consequently
+$B_D\le C_K+C_K B_D E_D$. Choose $D$ large once and then $J$
+large to absorb the last term. This argument bounds a finite
+maximum separately on each half with a common constant.
+The at most $D$ remaining returns next to the cut have bounded
+one-step norms. Each band has only a bounded number of halves
+and flights for fixed $K$. Dropping the signs, we conclude that
+\emph{every normalized band subproduct has norm at most $C_K$},
+independently of the waits. With this bound fixed, the preceding
+comparison on deeper subblocks has error at most $C_K E_D$.
+
+\paragraph{The limiting matrices.}
+We first describe the fixed factors supplied by the nominal
+connection, following \cite[Section 3.2]{Xu}. Write $P_D^0$ for
+the chronological product on the
+$D$ returns nearest its cut, using $T_s^0$ and the signed
+normalization above with $W_s=U$. Thus $h_s$ runs from zero to
+$D-1$ in increasing order on entry and in decreasing order on
+exit. The signed limiting return is $S=U$ at an elliptic mark and
+$S=\sigma U/g(U)$ at a hyperbolic one. Its nonnegative powers
+are bounded by the formulas for $F_U$. On any block with $h_s\ge D$
+the signed nominal product of length $b$ equals
+$S^b+O_K(\ee^{-\mu D})$, uniformly in $b$. Indeed, expanding
+in the errors from $S$ bounds the sum of all terms with at least
+one error by
+\[
+ C_K\left(\prod_{r\ge D}(1+C_K\ee^{-\mu r})-1\right)
+       \le C_K'\ee^{-\mu D}.
+\]
+In particular the $P_D^0$ are bounded for all $D$.
+
+In the elliptic case let the subscripts indicate the half and set
+\[
+ B_{\rm in}=\lim_{D\to\infty}U^{-D}P_D^0,\qquad
+ B_{\rm out}=\lim_{D\to\infty}P_D^0U^{-D}.
+\]
+Adjoining $b$ further returns changes each expression by
+$O_K(\ee^{-\mu D})$, using the block estimate and bounded
+inverse powers. Both limits have determinant one.
+In the hyperbolic case put $\Pi=\Pi(U)$ and define
+\[
+ L_{\rm in}=\lim_{D\to\infty}\Pi P_D^0,\qquad
+ L_{\rm out}=\lim_{D\to\infty}P_D^0\Pi .
+\]
+The same Cauchy argument uses $\Pi S^b=S^b\Pi=\Pi$.
+Here $S^b=\Pi+g(U)^{-2b}(I-\Pi)$, so the unprojected $P_n^0$
+tend to these limits as well. Indeed set $n=D+b$ and let $b$
+grow before increasing $D$. Each projected limit has rank one.
+Apply the same proof with the first $D$ returns nearest the cut
+omitted. By the block estimate the resulting incoming limit
+differs from $\Pi$ by $O_K(\ee^{-\mu D})$,
+hence is nonzero for large $D$. The same estimate holds for
+the product from the middle down to depth $D$ on exit.
+Attaching the invertible $P_D^0$ on the cut side preserves
+nonvanishing. The incoming image at the middle is the expanding
+line, and the outgoing kernel there is the contracting line.
+
+Now take the actual signed products on the whole halves. For each
+fixed $D$ the $D$ factors next to the cut converge uniformly to
+their nominal ones by \eqref{eq:returncompare} and
+\eqref{eq:bandcompare}. On the remaining block the product differs
+from $F_U(t_k\star\cdots\star t_h)$ by at most $C_K(E_D+\eps)$,
+using the estimate for $X_k$ and replacing $W_k$ by $U$.
+On a hyperbolic half the argument of $F_U$ is at most
+$q^{n_m-D}$, tending uniformly to zero. The signed product
+therefore equals $L_{\rm in}+o(1)$ or $L_{\rm out}+o(1)$.
+On an elliptic half the angle sum nearest the cut is
+$D\theta_{i,m}^0+o(1)$ for fixed $D$. Factor the full rotation
+off at the middle, which leaves $U^{-D}$ next to the retained
+nominal block up to $o(1)$. This gives the chronological products
+\begin{equation}\label{eq:ellhalf}
+ \begin{aligned}
+ & F_U\Big(\sum_{\rm in}\theta_{i,m}(W_{i,s})\Big)B_{\rm in}+o(1),
+       &&\text{from cut to middle},\\
+ & B_{\rm out}F_U\Big(\sum_{\rm out}\theta_{i,m}(W_{i,s})\Big)+o(1),
+       &&\text{from middle to cut}.
+ \end{aligned}
+\end{equation}
+In both cases the uniform error follows by taking the upper limit
+in $J$ at fixed $D$ and then increasing $D$. Central flights
+converge to their fixed invertible nominal transfers separately.
+
+\paragraph{The lines at the cuts.}
+The kernel of $L_{\rm in}$ is the forward decaying line of the
+infinite nominal tail at the cut. To see this, consider the
+unnormalized recurrence sufficiently far along the tail in
+hyperbolic coordinates, starting the indices there at zero.
+Write $z_{r+1}=(\op{diag}(D_s,D_u)+\mathcal E_r)z_r$ with
+$\|D_s\|,\|D_u^{-1}\|\le q_0<1$ and $\sup_r\|\mathcal E_r\|$ small.
+Bounded solutions with initial stable coordinate $v$ satisfy
+\begin{equation}\label{eq:dichotomy}
+ \begin{aligned}
+ z_r^s&=D_s^r v+\sum_{k<r}D_s^{r-1-k}(\mathcal E_kz_k)^s,\\
+ z_r^u&=-\sum_{k\ge r}D_u^{r-1-k}(\mathcal E_kz_k)^u .
+ \end{aligned}
+\end{equation}
+These identities follow by forward and backward iteration.
+Conversely the right sides define a contraction on bounded
+sequences, also in the norm $\sup_r\ee^{\lambda r}|z_r|$ for
+small $\lambda>0$. Indeed choose $\lambda$ with
+$q_0\ee^\lambda<1$. The operator norms of the two sums are
+bounded by a constant times $\sup_r\|\mathcal E_r\|$ by geometric summation,
+and the starting depth may be increased to make this bound small.
+The resulting unique bounded solution decays exponentially.
+After transport to the cut this gives a line. It is in the
+kernel since the signed normalization has modulus $g(U)^{-n}$
+after $n$ returns. Equality follows by dimension. The same proof
+on a reversed outgoing tail identifies the kernel of
+$\op{adj}(L_{\rm out})$, hence the image of $L_{\rm out}$,
+as the backward decaying line at its cut. Bounded one-arc transfers
+and the duration bounds give exponential decay in continuous time
+as well. This argument for a single hyperbolic end applies already
+before imposing the exclusions in Section~\ref{sec:generic}.
+
+\paragraph{Finite tests for lower bounds.}
+Replace each signed half in a chronological band by its limiting
+matrix or the main term in \eqref{eq:ellhalf}, and each flight by
+its nominal matrix. The whole signed product changes by $o(1)$
+uniformly, since the number of factors is bounded in terms of $K$
+and the factors are uniformly bounded. For each nominal hyperbolic
+type fix a decomposition of its rank-one factor into a nonzero
+column times a nonzero row. A gap between consecutive rank-one
+factors contributes the contraction
+of the earlier column against the later row through the intervening
+matrices. If the two halves share a hyperbolic mark this scalar is
+nonzero because the expanding image and contracting kernel are
+complementary. If just a flight intervenes, a zero contraction
+would give a nonzero solution decaying at both ends of the
+connection, excluded in Section~\ref{sec:generic}.
+
+In any other gap the elliptic halves group into whole marks.
+Indeed the spectral type is the same on both sides of a shared
+mark and the band consists of entire edges. The nominal $U_{i,m}$
+is identical on the two halves, also at a change of time units.
+Hence the two adjacent $F_U$ factors combine with angle
+\[
+ \Phi_{i,m}=\sum_{s\ {\rm on\ both\ halves\ of}\ m}
+                 \theta_{i,m}(W_{i,s}).
+\]
+The sum uses all $2n_m$ returns, excluding flights, also in a
+future band. For each nominal elliptic type fix a basis
+$b,\mathcal J(U)b$ with $b\ne0$. In that basis at the last
+intervening elliptic mark $m$, the absolute contraction
+in this gap has the form
+\begin{equation}\label{eq:test}
+ |w^\mt\rot(\Phi_{i,m})v|.
+\end{equation}
+Here $\rot$ is the usual planar rotation, $w$ is fixed, and $v$
+is obtained from a fixed nonzero vector by fixed invertible factors
+and rotations at earlier marks in the gap. Both lengths have
+uniform upper and positive lower bounds. Indeed the finite list
+of nominal types bounds the norms and inverse norms of the fixed
+factors, and only boundedly many occur. The dependence of $v$ on
+the earlier angles is uniformly Lipschitz, by telescoping. In
+physical coordinates the amplitude $|w||v|$ of a contraction
+$\ell F_U(t)z$ is
+$\big((\ell z)^2+(\ell\mathcal J(U)z)^2\big)^{1/2}$.
+It is uniformly comparable to $\|\ell\||z|$ by the bounded
+changes of basis and their inverses.
+
+List the tests on the infinite itinerary. For an included label
+the past band is complete and the cutoff can only delete a
+chronological suffix of its future band. Every gap in a retained
+band was therefore a gap in the original list, with both halves
+of each intervening elliptic mark retained. At most $M_K=2(2K+1)$
+tests end at a given last elliptic mark $m$. The label must be
+passive on its outgoing edge with $|l-j(m)|\le K$, and a given
+label contributes at most once there since its bands and the
+interiors of consecutive gaps are disjoint. Over the finite list
+of nominal elliptic angles and integers $d$ set
+\[
+ 2\eta=\min_{\theta=\theta_{i,m}^0,\ 1\le d\le M_K}
+                      |\sin(2d\theta)|>0 .
+\]
+Positivity follows from irrationality of $\theta/\pi$.
+If the list is empty take $\eta=1/2$.
+
+Let $Q$ be the full normalized product oriented towards the switch
+as in Section~\ref{sec:matching}. For every nonempty band,
+\begin{equation}\label{eq:perp}
+ \|(I-ee^\mt)Q\|=o(1).
+\end{equation}
+Indeed the last half in that orientation is hyperbolic and the
+model product has image contained in $\R e$. For reverse travel
+use the adjugate of the chronological model, whose last factor
+is then the adjugate of the first hyperbolic half, with image equal
+to its chronological kernel. The expanding signs only multiply
+the product by a sign. This reasoning includes a zero model product.
+
+The variation, far transfer and product estimates up to this point
+use the trial constraints and the exact active recurrences. They
+hold uniformly for $0<b_0<1/2$. We can now fix $0<b_0<1/2$ such that uniformly for large $J$,
+\begin{equation}\label{eq:floor}
+ \frac{|w^\mt\rot(\Phi_{i,m})v|}{|w||v|}\ge\eta/2
+ \ \text{on all tests of the band}
+ \quad\Longrightarrow\quad |Q^\mt e|\ge 2 b_0 .
+\end{equation}
+Indeed, under these tests every contraction is bounded away from
+zero, including the fixed ones. The outer invertible factors have
+bounded inverses. The model product, a bounded number of such
+scalars times an outer column and row, has norm bounded below by
+a positive constant determined by the nominal list and $\eta$.
+The bound holds for the adjugate as well. Use the $o(1)$ product
+error and $\|Q\|\le|Q^\mt e|+\|(I-ee^\mt)Q\|$ to obtain the
+implication with a fixed margin. On an empty band $Q=I$ and
+the conclusion is immediate. Thus $b_0$ can be chosen before $J$
+and independently of the counts and the capped solutions.
+
+\paragraph{Removal of the radial caps.}
+Fix this $b_0$ and take $J$ sufficiently large. No lower bound
+on a test is needed for this step. By \eqref{eq:clip} and
+\eqref{eq:perp} the perpendicular component $h-e$ has norm at most
+$b_0^{-1}o(1)$ on every nonempty band and is zero on an empty one.
+Thus $h_\chi=h$ everywhere. By \eqref{eq:fill}, $D_r/D\le1$,
+$|\lambda_*|\le |Z_*|$ and the uniform subproduct bound, every
+provisional band value has norm at most $C_K|Z_*|$. Starting at
+the outer node, or directly at $Z_*$ for an empty band,
+Lemma~\ref{lem:far} and \eqref{eq:endpoint} give throughout the
+passive interval
+\[
+ |\widehat Z_r|\le C_K\ee^{\xi H_l}|Z_*|
+       \le C_K\ee^{-(\alpha/A_*-\xi)H_l}=o(1)R_l ,
+\]
+since $\alpha/A_*=4r_*$, $\xi=r_*/4$ and $H_l\ge J^2$.
+The common radial factor on each side is therefore one.
+
+We call the resulting fixed point a \emph{clipped solution}.
+For every schedule and cutoff such a solution exists. It satisfies
+$Z_*=\lambda_*h$ at the switch and $Z_r=\widehat Z_r$ from
+\eqref{eq:fill} at every other band node, with exact outward
+propagation in the far part. The floor in \eqref{eq:clip} is
+the only remaining modification. Whenever $|Q^\mt e|\ge b_0$,
+the identity $Q\zeta=h$ makes the passive equation exact also
+on the step adjacent to $Z_*$.
